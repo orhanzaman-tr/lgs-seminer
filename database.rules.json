@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "oturumlar": {
+      "$o": {
+        ".read": true,
+        "durum": { ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'" },
+        "onay":  { ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'" },
+        "gizli": { ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'" },
+        "cevaplar": {
+          ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'",
+          "$etk": {
+            "$kid": {
+              ".write": true,
+              ".validate": "(newData.isString() && newData.val().length <= 40) || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 10)"
+            }
+          }
+        },
+        "pano": {
+          ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'",
+          "$etk": {
+            "$kid": {
+              ".write": true,
+              ".validate": "newData.hasChildren(['m','t']) && newData.child('m').isString() && newData.child('m').val().length <= 120"
+            }
+          }
+        },
+        "katilim": {
+          ".write": "auth != null && auth.token.email == 'orhanzaman@gmail.com'",
+          "$kid": { ".write": true, ".validate": "newData.isNumber()" }
+        }
+      }
+    }
+  }
+}
