@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E2551">
+<title>LGS'ye Giden Yol · Katılım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, kısa, cesaret veren; 8. sınıf öğrencisine.
+   IDEA: telefonda tek kart: ya eğitmenin slaytı ya da kendi yolun.
+   PICTURE: üstte ilerleme çizgisi, ortada kart, etkileşim büyük düğmelerle.
+   COLOUR and TYPE: lacivert + turkuaz; Montserrat başlık, Inter metin.
+   LAYOUT: tek kolon, başparmak dostu büyük hedefler. */
+:root{--nv:#0E2551;--tq:#13A09F;--tq2:#0E8584;--ink:#14213D;--mut:#5B6B82;--line:#DCE2EC;--soft:#EAF6F6;--bg:#F5F8FA;--amb:#E9A23B;--bad:#E5534B;--ok:#2E9E5B}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--nv);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.ust{display:flex;align-items:center;gap:10px}
+.ust img{height:34px;background:#fff;border-radius:8px;padding:3px}
+.ust h1{font:800 18px/1.15 Montserrat;margin:0;flex:1}
+.ust h1 small{display:block;font:500 12px Inter;opacity:.8}
+.mod{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;background:rgba(255,255,255,.1);border-radius:10px 10px 0 0;padding:4px 4px 0}
+.mod button{font:700 15px Inter;border:0;border-radius:8px 8px 0 0;padding:11px;background:transparent;color:#fff;cursor:pointer;min-height:44px}
+.mod button[aria-pressed=true]{background:var(--bg);color:var(--nv)}
+main{padding:18px 16px 60px;max-width:560px;margin:0 auto}
+.kart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(14,37,81,.05);margin-bottom:14px}
+.et{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--tq)}
+.kart h2{font:800 22px/1.2 Montserrat;color:var(--nv);margin:6px 0 8px}
+.kart p{margin:.4em 0;color:var(--ink)}
+.bak{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;margin-top:10px}
+.bak i{width:10px;height:10px;border-radius:50%;background:var(--tq);animation:nb 1.8s infinite}
+@keyframes nb{0%{box-shadow:0 0 0 0 rgba(19,160,159,.5)}70%{box-shadow:0 0 0 9px rgba(19,160,159,0)}}
+.sec{display:grid;gap:10px;margin-top:12px}
+.sec button,.olc button{font:600 17px Inter;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:52px}
+.sec button[aria-pressed=true],.olc button[aria-pressed=true]{border-color:var(--tq);background:var(--soft);color:var(--tq2)}
+.olc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.olc button{text-align:center;font:800 20px Montserrat;padding:12px 0}
+.uc{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.ikili button{font:600 16px Inter;border:2px solid var(--line);background:#fff;border-radius:10px;padding:11px;cursor:pointer;min-height:46px}
+.ikili button[aria-pressed=true]{border-color:var(--tq);background:var(--soft);color:var(--tq2)}
+input,textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:13px;margin-top:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
+.gonder{width:100%;font:700 17px Inter;border:0;border-radius:12px;padding:14px;margin-top:10px;background:var(--tq);color:#fff;cursor:pointer;min-height:52px}
+.tamam{color:var(--ok);font-weight:600;margin-top:10px;font-size:15px}
+.uyari{color:var(--bad);font-size:15px;margin-top:8px}
+.asamaB{font:800 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--nv);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.asamaB::after{content:"";flex:1;height:2px;background:var(--line)}
+.secim{display:grid;gap:12px;margin-top:10px}
+.secim button{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:18px;cursor:pointer}
+.secim b{display:block;font:800 19px Montserrat;color:var(--nv)}
+.secim span{color:var(--mut);font-size:15px}
+.daire{width:150px;height:150px;border-radius:50%;margin:24px auto;background:radial-gradient(circle at 40% 35%,#5ED3D1,var(--tq) 60%,var(--tq2));display:grid;place-items:center;color:#fff;font:800 26px Montserrat;text-align:center;transition:transform 4s ease-in-out}
+.daire small{display:block;font:600 16px Inter}
+.ilerle{height:4px;background:rgba(255,255,255,.15)}.ilerle i{display:block;height:100%;width:0;background:var(--tq);transition:width .5s}
+.yzb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.yzb button{border:0;border-radius:14px;color:#fff;font:800 17px/1.2 Montserrat;padding:14px 10px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.yzb button b{font-size:30px}
+.yzb .k0{background:#E21B3C}.yzb .k1{background:#1368CE}.yzb .k2{background:#C88A00}.yzb .k3{background:#26890C}
+.yzb button:disabled{opacity:.35}
+.yzSure{float:right;font:800 22px Montserrat;color:var(--nv)}
+.yzSonuc{font:800 30px Montserrat;text-align:center;margin:16px 0 6px}
+.yzPuan{text-align:center;color:var(--mut)}
+.ogrGiris{background:none;border:0;color:var(--mut);font:600 12px Inter;text-decoration:underline;cursor:pointer;margin-top:6px}
+.ogr .oge{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.ogr .oge span{flex:1;font-size:16px}
+.ogr .oge button{font:700 14px Inter;border:0;border-radius:10px;padding:10px 12px;min-width:92px;cursor:pointer;color:#fff;background:var(--tq)}
+.ogr .oge button.kaldir{background:#8794A6}.ogr .oge button.gizle{background:var(--bad)}
+.ogrUst{background:var(--amb);color:var(--nv);font:800 13px Inter;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.ogrUst button{background:var(--nv);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:700 12px Inter;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="ust"><img src="asim.png" alt=""><h1>LGS'ye Giden Yol<small id="ustAlt"></small></h1></div>
+  <div class="mod" id="mod" hidden><button data-m="e" aria-pressed="true">Eğitmenle</button><button data-m="k" aria-pressed="false">Kendim</button></div>
+  <div class="ilerle"><i id="ilerle"></i></div>
+</header>
+<main id="ana"></main>
+<footer><div id="alt">Yanıtların isimsizdir.</div><button class="ogrGiris" id="ogrGiris">Öğretmen girişi</button></footer>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-auth-compat.js"></script>
+<script src="firebase-database-compat.js"></script>
+<script src="ayarlar.js"></script>
+<script src="slaytlar.js"></script>
+<script src="ortak.js"></script>
+<script>
+(function(){
+const A=window.AYAR,S=window.SLAYTLAR,E=window.ETK,{esc,uygunMu}=window.Yardim;
+const $=id=>document.getElementById(id), ana=$("ana");
+$("ustAlt").textContent=A.okulKisa;
+const yer=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem("lgs_c_"+Canli.oturum+"_"+k)||"null");localStorage.setItem("lgs_c_"+Canli.oturum+"_"+k,JSON.stringify(v))}catch(e){return null}};
+let mod=null;try{mod=sessionStorage.getItem("lgs_mod")}catch(e){}
+let durum={i:0,s:0};
+Canli.katil();
+
+// ---- etkileşim formu ----
+function form(etk){
+  const d=E[etk],w=document.createElement("div"),onceki=yer(etk);
+  const tamam=(m)=>{let t=w.querySelector(".tamam");if(!t){t=document.createElement("div");t.className="tamam";w.appendChild(t)}t.textContent=m||"✓ Yanıtın alındı. Ekrana bak!"};
+  if(d.tur==="oylama"){
+    w.innerHTML='<div class="sec">'+d.secenekler.map((s,i)=>`<button data-i="${i}" aria-pressed="${onceki===i}">${esc(s)}</button>`).join("")+"</div>";
+    w.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));Canli.cevapYaz(etk,i);yer(etk,i);tamam()});
+  }else if(d.tur==="olcek"){
+    let h='<div class="olc">';for(let i=d.min;i<=d.max;i++)h+=`<button data-i="${i}" aria-pressed="${onceki===i}">${i}</button>`;
+    w.innerHTML=h+`</div><div class="uc"><span>${d.min} · ${esc(d.sol)}</span><span>${esc(d.sag)} · ${d.max}</span></div>`;
+    w.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;w.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));Canli.cevapYaz(etk,i);yer(etk,i);tamam()});
+  }else if(d.tur==="yoklama"){
+    const c=(onceki||"x".repeat(d.sorular.length)).split("");
+    w.innerHTML=d.sorular.map((q,i)=>`<div style="font-weight:600;margin-top:10px">${i+1}. ${esc(q)}</div><div class="ikili">${d.secenekler.map((o,j)=>`<button data-q="${i}" data-o="${j}" aria-pressed="${c[i]===String(j)}">${esc(o)}</button>`).join("")}</div>`).join("");
+    w.querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=+b.dataset.q;c[q]=b.dataset.o;w.querySelectorAll(`[data-q="${q}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));const v=c.join("");yer(etk,v);Canli.cevapYaz(etk,v);tamam(c.includes("x")?"Kaydedildi. Diğer cümleleri de seç.":"✓ Hepsi tamam. Ekrana bak!")});
+  }else if(d.tur==="bulut"){
+    w.innerHTML=`<input maxlength="24" placeholder="${esc(d.ipucu)}" value="${esc(onceki||"")}"><button class="gonder">Gönder</button>`;
+    const inp=w.querySelector("input"),g=()=>{const v=inp.value.trim().split(/\s+/).slice(0,2).join(" ");if(!v)return;if(!uygunMu(v)){tamam("Bu kelimeyi gönderemiyoruz; başka bir kelime dene.");return}Canli.cevapYaz(etk,v);yer(etk,v);tamam("✓ Kelimen buluta gitti. İstersen değiştirebilirsin.")};
+    w.querySelector("button").onclick=g;inp.onkeydown=e=>{if(e.key==="Enter")g()};
+  }else if(d.tur==="pano"){
+    w.innerHTML=`<textarea maxlength="120" rows="3" placeholder="${esc(d.ipucu)}">${esc(onceki||"")}</textarea><button class="gonder">Gönder</button>`;
+    const t=w.querySelector("textarea");w.querySelector("button").onclick=()=>{const v=t.value.trim();if(v.length<3)return;if(!uygunMu(v)){tamam("Lütfen başka bir ifade kullan.");return}Canli.panoEkle(etk,v);yer(etk,v);tamam("✓ Gönderildi. Öğretmen onaylayınca ekranda görünür.")};
+  }
+  return w;
+}
+function nefes(){
+  const w=document.createElement("div");w.innerHTML='<div class="daire">Başla</div><button class="gonder">Nefes egzersizini başlat</button>';
+  const d=w.querySelector(".daire"),b=w.querySelector("button");let z=[];
+  b.onclick=()=>{z.forEach(clearTimeout);z=[];let t=0;for(let tur=0;tur<4;tur++)[["Al",4,1.4],["Tut",4,1.4],["Ver",6,1]].forEach(([a,sn,o])=>{z.push(setTimeout(()=>{d.style.transition=`transform ${a==="Tut"?.2:sn}s ease-in-out`;d.style.transform=`scale(${o})`},t*1000));for(let k=0;k<sn;k++)z.push(setTimeout(()=>d.innerHTML=`${a}<small>${sn-k}</small>`,(t+k)*1000));t+=sn});z.push(setTimeout(()=>{d.style.transform="scale(1)";d.textContent="Harika"},t*1000))};
+  return w;
+}
+// ---- bilgi yarışması ----
+const YZ=E.yarisma,HARF=["▲","◆","●","■"];let yzT0=0,yzSonS=-1,yzSaat=null;
+const yzPuan=q=>{const v=yer("yarisma_q"+(q+1));if(!v)return 0;const m=String(v).split(":");return +m[0]===YZ.sorular[q].d?Math.round(1000-500*Math.min(1,(+m[1])/(YZ.sure*1000))):0};
+const yzToplam=k=>{let t=0;for(let q=0;q<k;q++)t+=yzPuan(q);return t};
+function yarisma(k,canli){
+  clearInterval(yzSaat);
+  if(!canli){k.insertAdjacentHTML("beforeend",'<p>Yarışma ekranla birlikte oynanır. Başlayınca üstteki <b>Eğitmenle</b> sekmesine geç.</p>');return}
+  const s=durum.s,ad=yer("yarisma_ad");
+  if(s!==yzSonS){yzSonS=s;yzT0=Date.now()}
+  const w=document.createElement("div");k.appendChild(w);
+  const adFormu=()=>{w.insertAdjacentHTML("beforeend",`<input maxlength="16" placeholder="Takma adın (ör. Kartal)" value="${esc(ad||"")}"><button class="gonder">${ad?"Adımı güncelle":"Yarışmaya katıl"}</button>`);const inp=w.querySelector("input");const g=()=>{const v=inp.value.trim().slice(0,16);if(v.length<2)return;if(!uygunMu(v)){inp.value="";inp.placeholder="Başka bir ad dene";return}Canli.cevapYaz("yarisma_ad",v);yer("yarisma_ad",v);egitmenle(true)};w.querySelector("button").onclick=g;inp.onkeydown=e=>{if(e.key==="Enter")g()}};
+  if(s===0){
+    if(ad)w.insertAdjacentHTML("beforeend",`<p class="tamam">✓ Hazırsın, <b>${esc(ad)}</b>! İlk soru birazdan ekranda.</p>`);
+    adFormu();return;
+  }
+  if(s>=17){w.innerHTML=`<div class="yzSonuc">🏁 Bitti!</div><div class="yzPuan">Toplam puanın: <b>${yzToplam(8)}</b><br>Kürsü ekranda. Katıldığın için teşekkürler!</div>`;return}
+  const q=Math.ceil(s/2)-1,soru=YZ.sorular[q],cevap=s%2===0,benim=yer("yarisma_q"+(q+1));
+  if(!cevap){
+    const kalan=()=>Math.max(0,YZ.sure-Math.floor((Date.now()-yzT0)/1000));
+    w.innerHTML=`<div class="et">Soru ${q+1} / ${YZ.sorular.length}<span class="yzSure" id="yzSure">${kalan()}</span></div><p style="font-weight:700;font-size:18px">${esc(soru.s)}</p><div class="yzb">${soru.o.map((o,j)=>`<button class="k${j}" data-i="${j}"><b>${HARF[j]}</b>${esc(o)}</button>`).join("")}</div><div id="yzDurum"></div>`;
+    const bs=[...w.querySelectorAll(".yzb button")],kilit=m=>{bs.forEach(b=>b.disabled=true);$("yzDurum").innerHTML=`<p class="tamam">${m}</p>`};
+    if(benim){const i=+String(benim).split(":")[0];kilit("✓ Cevabın alındı. Ekrana bak!");bs[i]&&(bs[i].disabled=false,bs[i].style.outline="4px solid var(--nv)");return}
+    bs.forEach(b=>b.onclick=()=>{if(b.disabled)return;const ms=Math.min(YZ.sure*1000,Date.now()-yzT0),v=b.dataset.i+":"+ms;Canli.cevapYaz("yarisma_q"+(q+1),v);yer("yarisma_q"+(q+1),v);kilit("✓ Cevabın alındı. Ekrana bak!");b.disabled=false;b.style.outline="4px solid var(--nv)"});
+    yzSaat=setInterval(()=>{const e=$("yzSure");if(!e)return clearInterval(yzSaat);const n=kalan();e.textContent=n;if(!n){clearInterval(yzSaat);if(!yer("yarisma_q"+(q+1)))kilit("⏱ Süre doldu.")}},250);
+  }else{
+    const p=yzPuan(q),dogru=benim&&+String(benim).split(":")[0]===soru.d;
+    w.innerHTML=`<div class="et">Soru ${q+1} / ${YZ.sorular.length}</div><div class="yzSonuc" style="color:${dogru?"var(--ok)":"var(--bad)"}">${!benim?"Cevap vermedin":dogru?"Doğru! +"+p:"Olmadı"}</div><div class="yzPuan">Doğru cevap: <b>${HARF[soru.d]} ${esc(soru.o[soru.d])}</b><br>Toplam puanın: <b>${yzToplam(q+1)}</b></div>`;
+  }
+  if(!ad&&s<17){w.insertAdjacentHTML("beforeend",'<p style="font-size:14px;color:var(--mut);margin-top:14px">Sıralamada görünmek için takma ad yaz:</p>');adFormu()}
+}
+function slaytKart(m,canli){
+  const k=document.createElement("div");k.className="kart";
+  if(m.etk==="yarisma"){k.innerHTML=`<div class="et">Kapanış</div><h2>🏆 Bilgi yarışması</h2>`;yarisma(k,canli);return k}
+  const asama=m.a?`Adım ${m.a} · ${window.ASAMALAR[m.a]}`:"Giriş";
+  k.innerHTML=`<div class="et">${esc(asama)}</div><h2>${esc(m.etk?E[m.etk].soru:m.b)}</h2>${m.etk?"":`<p>${esc(m.kat)}</p>`}`;
+  if(m.etk)k.appendChild(form(m.etk));
+  if(m.nefes)k.appendChild(nefes());
+  if(canli&&!m.etk)k.insertAdjacentHTML("beforeend",'<div class="bak"><i></i>Ekrana bak, sunum devam ediyor.</div>');
+  return k;
+}
+// ---- görünümler ----
+function secimEkrani(){
+  $("mod").hidden=true;
+  ana.innerHTML=`<div class="kart"><div class="et">Hoş geldin</div><h2>Sunumu nasıl takip etmek istersin?</h2><div class="secim"><button data-m="e"><b>Eğitmenle</b><span>Ekrandaki slaytla birlikte ilerle; sorular sırası gelince burada açılır.</span></button><button data-m="k"><b>Kendim</b><span>Tüm aşamaları kendi hızında gez, sorulara istediğin zaman cevap ver.</span></button></div></div>`;
+  ana.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>modSec(b.dataset.m));
+}
+let sonCizilen=null;
+function egitmenle(zorla){
+  const m=S[durum.i]||S[0];
+  $("ilerle").style.width=((durum.i+1)/S.length*100)+"%";
+  const anahtar=m.id+(m.etk==="yarisma"?":"+durum.s:"");
+  if(!zorla&&sonCizilen===anahtar)return; sonCizilen=anahtar;
+  ana.innerHTML="";ana.appendChild(slaytKart(m,true));
+}
+function kendim(){
+  sonCizilen=null;ana.innerHTML="";let a=-1;
+  S.filter(m=>!m.kapak).forEach(m=>{if(m.a!==a){a=m.a;ana.insertAdjacentHTML("beforeend",`<div class="asamaB">${a?a+". "+esc(window.ASAMALAR[a]):"Giriş"}</div>`)}ana.appendChild(slaytKart(m,false))});
+  $("ilerle").style.width="100%";
+}
+function modSec(m){mod=m;try{sessionStorage.setItem("lgs_mod",m)}catch(e){}$("mod").hidden=false;$("mod").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));m==="e"?egitmenle():kendim();scrollTo(0,0)}
+$("mod").querySelectorAll("button").forEach(b=>b.onclick=()=>modSec(b.dataset.m));
+// ---- yardımcı öğretmen modu (PIN) ----
+let ogrMod=false,tum={},pano={},onay={},gizli={bulut1:{},bulut2:{}};
+const {temizKelime}=window.Yardim;
+function ogrCiz(){
+  if(!ogrMod)return;
+  const m=S[durum.i]||S[0],d=m.etk?E[m.etk]:null;
+  let h=`<div class="ogrUst"><span>Öğretmen modu</span><button id="ogrCik">Çıkış</button></div><div class="kart ogr"><div class="et">Ekrandaki slayt · ${durum.i+1} / ${S.length}</div><h2>${esc(m.b)}</h2>`;
+  if(d&&d.tur==="pano"){
+    const p=pano[m.etk]||{},o=onay[m.etk]||{},l=Object.entries(p).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
+    h+=`<p><b>${l.length}</b> yazı · <b>${Object.keys(o).length}</b> onaylı. Onayladıkların ekrana düşer.</p>`+(l.map(([id,v])=>`<div class="oge"><span>${esc(v.m)}</span><button class="${o[id]?"kaldir":""}" data-id="${esc(id)}" data-v="${o[id]?0:1}">${o[id]?"Kaldır":"Onayla"}</button></div>`).join("")||'<p style="color:var(--mut)">Henüz yazı yok.</p>');
+  }else if(d&&d.tur==="bulut"){
+    const c=tum[m.etk]||{},g=gizli[m.etk]||{},say={};Object.values(c).forEach(v=>{const w=temizKelime(v);if(w)say[w]=(say[w]||0)+1});
+    const l=Object.entries(say).sort((a,b)=>b[1]-a[1]);
+    h+=`<p><b>${Object.keys(c).length}</b> yanıt. Uygunsuz kelimeyi gizle; ekrandan kalkar.</p>`+(l.map(([w,n])=>`<div class="oge"><span style="${g[w]?"text-decoration:line-through;opacity:.5":""}">${esc(w)} · ${n}</span><button class="${g[w]?"kaldir":"gizle"}" data-w="${esc(w)}" data-v="${g[w]?0:1}">${g[w]?"Göster":"Gizle"}</button></div>`).join("")||'<p style="color:var(--mut)">Henüz kelime yok.</p>');
+  }else if(d){
+    const k=m.etk==="yarisma"?(durum.s===0?"yarisma_ad":"yarisma_q"+Math.ceil(durum.s/2)):m.etk;
+    h+=`<p><b>${Object.keys(tum[k]||{}).length}</b> yanıt geldi. Bu slaytta yapman gereken bir şey yok.</p>`;
+  }else h+='<p style="color:var(--mut)">Bu slaytta yapman gereken bir şey yok. Pano (tek adım) ve kelime bulutu slaytlarında burası kendiliğinden açılır.</p>';
+  ana.innerHTML=h+"</div>";
+  $("ogrCik").onclick=()=>{ogrMod=false;try{sessionStorage.removeItem("lgs_ogr")}catch(e){}$("mod").hidden=false;Canli.katil();mod?modSec(mod):secimEkrani()};
+  ana.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>Canli.onayYaz(m.etk,b.dataset.id,b.dataset.v==="1"));
+  ana.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>Canli.gizleYaz(m.etk,b.dataset.w,b.dataset.v==="1"));
+}
+let dinliyor=false;
+function ogrBasla(){
+  ogrMod=true;try{sessionStorage.setItem("lgs_ogr","1")}catch(e){}
+  $("mod").hidden=true;Canli.ayril();
+  if(!dinliyor){dinliyor=true;
+    Canli.tumCevaplarDinle(v=>{tum=v;ogrCiz()});
+    Canli.panoDinle("adim",v=>{pano.adim=v;ogrCiz()});Canli.onayDinle("adim",v=>{onay.adim=v;ogrCiz()});
+    ["bulut1","bulut2"].forEach(e=>Canli.gizliDinle(e,v=>{gizli[e]=v;ogrCiz()}));
+  }
+  ogrCiz();scrollTo(0,0);
+}
+$("ogrGiris").onclick=()=>{
+  ana.innerHTML=`<div class="kart"><div class="et">Yardımcı öğretmen</div><h2>Öğretmen girişi</h2><p>Pano yazılarını onaylamak ve kelime gizlemek için PIN'i gir.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><button class="gonder" id="pinBtn">Giriş</button><div class="uyari" id="pinHata"></div><button class="ogrGiris" id="pinVazgec">Vazgeç</button></div>`;
+  $("mod").hidden=true;sonCizilen=null;
+  $("pinVazgec").onclick=()=>{$("mod").hidden=!mod;mod?modSec(mod):secimEkrani()};
+  const g=()=>{const p=$("pin").value.trim();$("pinHata").textContent="";
+    if(p!==String(A.ogretmenPin)){$("pinHata").textContent="PIN yanlış.";return}
+    ogrBasla()};
+  $("pinBtn").onclick=g;$("pin").onkeydown=e=>{if(e.key==="Enter")g()};$("pin").focus();
+};
+Canli.durumDinle(d=>{durum={i:+d.i||0,s:+d.s||0};if(ogrMod)ogrCiz();else if(mod==="e")egitmenle()});
+let ogrKayit=null;try{ogrKayit=sessionStorage.getItem("lgs_ogr")}catch(e){}
+if(ogrKayit)ogrBasla();
+else mod?modSec(mod):secimEkrani();
+if(Canli.deneme)$("alt").textContent="Deneme modu · Yanıtların isimsizdir.";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yük testi · LGS'ye Giden Yol</title>
+<style>
+:root{--nv:#0E2551;--tq:#13A09F;--mut:#5B6B82;--line:#DCE2EC;--bg:#F5F8FA;--bad:#E5534B;--ok:#2E9E5B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#14213D;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px}
+h1{font:800 26px Montserrat,system-ui;color:var(--nv);margin:0 0 6px}
+.kart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}input{font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;width:140px}
+button{font:700 16px Inter,system-ui;border:0;border-radius:10px;padding:12px 16px;background:var(--tq);color:#fff;cursor:pointer;margin:6px 6px 0 0}
+button.k{background:var(--nv)}button.r{background:var(--bad)}button:disabled{opacity:.4}
+.say{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.say div{background:var(--bg);border-radius:10px;padding:12px}.say b{display:block;font:800 30px Montserrat,system-ui;color:var(--nv)}
+.say span{font-size:13px;color:var(--mut)}
+#gunluk{font:13px ui-monospace,monospace;background:#0E2551;color:#cfe;padding:12px;border-radius:10px;height:220px;overflow:auto;white-space:pre-wrap}
+.uyari{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Yük testi</h1>
+<p>Bu sayfa tek tarayıcıdan, her biri ayrı bağlantı açan sanal öğrenciler oluşturur. Sunumu aynı oturumla başka bir sekmede açıp (<code>sunum.html?o=yuktest</code>) katılımcı sayısının ve cevapların ekrana düşmesini izle.</p>
+<p class="uyari">Seminer sırasında çalıştırma: ücretsiz planda aynı anda en fazla 100 bağlantı açılabilir.</p>
+<div class="kart">
+  <label>Oturum</label><input id="oturum" value="yuktest">
+  <label>Sanal öğrenci sayısı</label><input id="n" type="number" min="1" max="90" value="60">
+  <div><button id="bagla">Bağlan</button><button class="k" id="yagdir" disabled>Şu anki soruya cevap yağdır</button><button class="r" id="kes" disabled>Bağlantıları kapat</button></div>
+</div>
+<div class="kart say">
+  <div><b id="sBagli">0</b><span>bağlı</span></div>
+  <div><b id="sYazdi">0</b><span>yazma başarılı</span></div>
+  <div><b id="sHata">0</b><span>hata</span></div>
+  <div><b id="sGecikme">–</b><span>ort. durum gecikmesi (ms)</span></div>
+</div>
+<div class="kart"><div id="gunluk"></div></div>
+</main>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-database-compat.js"></script>
+<script src="ayarlar.js"></script>
+<script src="slaytlar.js"></script>
+<script>
+(function(){
+const A=window.AYAR,S=window.SLAYTLAR,E=window.ETK,$=id=>document.getElementById(id);
+const log=m=>{const g=$("gunluk");g.textContent+=new Date().toLocaleTimeString("tr")+"  "+m+"\n";g.scrollTop=g.scrollHeight};
+if(/BURAYA/.test(A.firebase.apiKey)||typeof firebase==="undefined"){log("Firebase ayarı yok: bu test yalnızca canlı (GitHub) sürümde çalışır.");$("bagla").disabled=true;return}
+let istemciler=[],bagli=0,yazdi=0,hata=0,gecik=[],durum={i:0,s:0};
+const yaz=()=>{$("sBagli").textContent=bagli;$("sYazdi").textContent=yazdi;$("sHata").textContent=hata;$("sGecikme").textContent=gecik.length?Math.round(gecik.reduce((a,b)=>a+b,0)/gecik.length):"–"};
+const KEL=["hedef","umut","heyecan","plan","azim","çalışmak","kaygı","lise","başarı","netler"];
+const TAKMA=["Kartal","Yıldız","Roket","Şimşek","Aslan","Pusula","Atlas","Fener","Zirve","Rüzgâr"];
+$("bagla").onclick=()=>{
+  const n=Math.max(1,Math.min(90,+$("n").value||60)),o=$("oturum").value.replace(/[^a-zA-Z0-9_-]/g,"")||"yuktest",KOK="oturumlar/"+o;
+  $("bagla").disabled=true;$("kes").disabled=false;log(n+" sanal öğrenci bağlanıyor (oturum: "+o+")…");
+  for(let k=0;k<n;k++){
+    const app=firebase.initializeApp(A.firebase,"yuk"+k+"_"+Date.now()),db=app.database(),kid="yuk"+k;
+    const c={app,db,kid,KOK,bagli:false};istemciler.push(c);
+    db.ref(".info/connected").on("value",s=>{const v=!!s.val();if(v!==c.bagli){c.bagli=v;bagli+=v?1:-1;yaz();if(v)db.ref(KOK+"/katilim/"+kid).set(Date.now()).then(()=>{yazdi++;yaz()}).catch(e=>{hata++;yaz();log("katılım hatası: "+e.code)})}});
+    db.ref(KOK+"/durum").on("value",s=>{const d=s.val()||{};if(k===0)durum={i:+d.i||0,s:+d.s||0};if(d.t){const g=Date.now()-d.t;if(g>=0&&g<60000){gecik.push(g);if(gecik.length>300)gecik.shift();yaz()}}});
+  }
+  setTimeout(()=>{log("Bağlı: "+bagli+" / "+n);$("yagdir").disabled=false},6000);
+};
+$("yagdir").onclick=()=>{
+  const m=S[durum.i];if(!m||!m.etk){log("Sunum şu an etkileşimli bir slaytta değil ("+(m?m.b:"?")+").");return}
+  const d=E[m.etk];
+  istemciler.forEach((c,k)=>{
+    let etk=m.etk,deger;
+    if(d.tur==="oylama")deger=k%d.secenekler.length;
+    else if(d.tur==="olcek")deger=d.min+(k%(d.max-d.min+1));
+    else if(d.tur==="bulut")deger=KEL[k%KEL.length];
+    else if(d.tur==="yoklama")deger=d.dogru.map(x=>Math.random()<.7?x:1-x).join("");
+    else if(d.tur==="yarisma"){if(durum.s===0){etk="yarisma_ad";deger=TAKMA[k%TAKMA.length]+" "+(k+1)}else if(durum.s%2===1&&durum.s<17){etk="yarisma_q"+((durum.s+1)/2);deger=Math.floor(Math.random()*4)+":"+Math.round(2000+Math.random()*16000)}else{log("Yarışmada cevap adımında değil.");return}}
+    else if(d.tur==="pano"){c.db.ref(c.KOK+"/pano/"+etk+"/"+c.kid).set({m:"Test yazısı "+(k+1),t:Date.now()}).then(()=>{yazdi++;yaz()}).catch(()=>{hata++;yaz()});return}
+    setTimeout(()=>c.db.ref(c.KOK+"/cevaplar/"+etk+"/"+c.kid).set(deger).then(()=>{yazdi++;yaz()}).catch(e=>{hata++;yaz();log("yazma hatası: "+e.code)}),Math.random()*3000);
+  });
+  log(istemciler.length+" cevap gönderiliyor → "+m.b);
+};
+$("kes").onclick=()=>{Promise.all(istemciler.map(c=>c.app.delete())).then(()=>{log("Tüm sanal bağlantılar kapatıldı.");istemciler=[];bagli=0;yaz();$("bagla").disabled=false;$("kes").disabled=true;$("yagdir").disabled=true})};
+addEventListener("beforeunload",()=>istemciler.forEach(c=>c.app.delete()));
+})();
+</script>
+</body>
+</html>
