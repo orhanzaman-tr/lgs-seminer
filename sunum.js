@@ -236,9 +236,20 @@
       aktif.add(w);
       let sp = el._m.get(w); if (!sp) { sp = document.createElement("span"); sp.textContent = w; el.appendChild(sp); el._m.set(w, sp); }
       const min = kucuk ? 18 : 26, max = kucuk ? 54 : Math.max(48, Math.min(110, (el.clientWidth || 1400) / 9));
-      sp.style.fontSize = (min + (max - min) * Math.sqrt(n / mx)) + "px";
+      sp._fs = min + (max - min) * Math.sqrt(n / mx);
       sp.title = n;
     });
+    // Sığdırma: kelimelerin toplam alanı kutuyu aşıyorsa hepsini orantılı küçült
+    const W = el.clientWidth - 80, H = el.clientHeight - 20;
+    let k = 1;
+    if (W > 0 && H > 0) {
+      const cv = bulutCiz._cv || (bulutCiz._cv = document.createElement("canvas").getContext("2d"));
+      let alan = 0;
+      liste.forEach(([w]) => { const fs = el._m.get(w)._fs; cv.font = "800 " + fs + "px Montserrat, sans-serif"; alan += (cv.measureText(w).width + 26) * (fs + 10); });
+      const hedef = W * H * 0.62;
+      if (alan > hedef) k = Math.sqrt(hedef / alan);
+    }
+    liste.forEach(([w]) => { const sp = el._m.get(w); sp.style.fontSize = Math.max(12, sp._fs * k).toFixed(1) + "px"; });
     [...el._m.keys()].forEach(w => { if (!aktif.has(w)) { el._m.get(w).remove(); el._m.delete(w); } });
   }
   function olcekCiz(el, etk, c) {
