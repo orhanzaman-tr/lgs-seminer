@@ -56,6 +56,21 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--amb);out
 .daire{width:150px;height:150px;border-radius:50%;margin:24px auto;background:radial-gradient(circle at 40% 35%,#5ED3D1,var(--tq) 60%,var(--tq2));display:grid;place-items:center;color:#fff;font:800 26px Montserrat;text-align:center;transition:transform 4s ease-in-out}
 .daire small{display:block;font:600 16px Inter}
 .ilerle{height:4px;background:rgba(255,255,255,.15)}.ilerle i{display:block;height:100%;width:0;background:var(--tq);transition:width .5s}
+.yzb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.yzb button{border:0;border-radius:14px;color:#fff;font:800 17px/1.2 Montserrat;padding:14px 10px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.yzb button b{font-size:30px}
+.yzb .k0{background:#E21B3C}.yzb .k1{background:#1368CE}.yzb .k2{background:#C88A00}.yzb .k3{background:#26890C}
+.yzb button:disabled{opacity:.35}
+.yzSure{float:right;font:800 22px Montserrat;color:var(--nv)}
+.yzSonuc{font:800 30px Montserrat;text-align:center;margin:16px 0 6px}
+.yzPuan{text-align:center;color:var(--mut)}
+.ogrGiris{background:none;border:0;color:var(--mut);font:600 12px Inter;text-decoration:underline;cursor:pointer;margin-top:6px}
+.ogr .oge{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.ogr .oge span{flex:1;font-size:16px}
+.ogr .oge button{font:700 14px Inter;border:0;border-radius:10px;padding:10px 12px;min-width:92px;cursor:pointer;color:#fff;background:var(--tq)}
+.ogr .oge button.kaldir{background:#8794A6}.ogr .oge button.gizle{background:var(--bad)}
+.ogrUst{background:var(--amb);color:var(--nv);font:800 13px Inter;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.ogrUst button{background:var(--nv);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:700 12px Inter;cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
 </style>
 </head>
@@ -66,7 +81,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px}
   <div class="ilerle"><i id="ilerle"></i></div>
 </header>
 <main id="ana"></main>
-<footer id="alt">Yanıtların isimsizdir.</footer>
+<footer><div id="alt">Yanıtların isimsizdir.</div><button class="ogrGiris" id="ogrGiris">Öğretmen girişi</button></footer>
 <script src="firebase-app-compat.js"></script>
 <script src="firebase-auth-compat.js"></script>
 <script src="firebase-database-compat.js"></script>
@@ -114,9 +129,40 @@ function nefes(){
   b.onclick=()=>{z.forEach(clearTimeout);z=[];let t=0;for(let tur=0;tur<4;tur++)[["Al",4,1.4],["Tut",4,1.4],["Ver",6,1]].forEach(([a,sn,o])=>{z.push(setTimeout(()=>{d.style.transition=`transform ${a==="Tut"?.2:sn}s ease-in-out`;d.style.transform=`scale(${o})`},t*1000));for(let k=0;k<sn;k++)z.push(setTimeout(()=>d.innerHTML=`${a}<small>${sn-k}</small>`,(t+k)*1000));t+=sn});z.push(setTimeout(()=>{d.style.transform="scale(1)";d.textContent="Harika"},t*1000))};
   return w;
 }
+// ---- bilgi yarışması ----
+const YZ=E.yarisma,HARF=["▲","◆","●","■"];let yzT0=0,yzSonS=-1,yzSaat=null;
+const yzPuan=q=>{const v=yer("yarisma_q"+(q+1));if(!v)return 0;const m=String(v).split(":");return +m[0]===YZ.sorular[q].d?Math.round(1000-500*Math.min(1,(+m[1])/(YZ.sure*1000))):0};
+const yzToplam=k=>{let t=0;for(let q=0;q<k;q++)t+=yzPuan(q);return t};
+function yarisma(k,canli){
+  clearInterval(yzSaat);
+  if(!canli){k.insertAdjacentHTML("beforeend",'<p>Yarışma ekranla birlikte oynanır. Başlayınca üstteki <b>Eğitmenle</b> sekmesine geç.</p>');return}
+  const s=durum.s,ad=yer("yarisma_ad");
+  if(s!==yzSonS){yzSonS=s;yzT0=Date.now()}
+  const w=document.createElement("div");k.appendChild(w);
+  const adFormu=()=>{w.insertAdjacentHTML("beforeend",`<input maxlength="16" placeholder="Takma adın (ör. Kartal)" value="${esc(ad||"")}"><button class="gonder">${ad?"Adımı güncelle":"Yarışmaya katıl"}</button>`);const inp=w.querySelector("input");const g=()=>{const v=inp.value.trim().slice(0,16);if(v.length<2)return;if(!uygunMu(v)){inp.value="";inp.placeholder="Başka bir ad dene";return}Canli.cevapYaz("yarisma_ad",v);yer("yarisma_ad",v);egitmenle(true)};w.querySelector("button").onclick=g;inp.onkeydown=e=>{if(e.key==="Enter")g()}};
+  if(s===0){
+    if(ad)w.insertAdjacentHTML("beforeend",`<p class="tamam">✓ Hazırsın, <b>${esc(ad)}</b>! İlk soru birazdan ekranda.</p>`);
+    adFormu();return;
+  }
+  if(s>=17){w.innerHTML=`<div class="yzSonuc">🏁 Bitti!</div><div class="yzPuan">Toplam puanın: <b>${yzToplam(8)}</b><br>Kürsü ekranda. Katıldığın için teşekkürler!</div>`;return}
+  const q=Math.ceil(s/2)-1,soru=YZ.sorular[q],cevap=s%2===0,benim=yer("yarisma_q"+(q+1));
+  if(!cevap){
+    const kalan=()=>Math.max(0,YZ.sure-Math.floor((Date.now()-yzT0)/1000));
+    w.innerHTML=`<div class="et">Soru ${q+1} / ${YZ.sorular.length}<span class="yzSure" id="yzSure">${kalan()}</span></div><p style="font-weight:700;font-size:18px">${esc(soru.s)}</p><div class="yzb">${soru.o.map((o,j)=>`<button class="k${j}" data-i="${j}"><b>${HARF[j]}</b>${esc(o)}</button>`).join("")}</div><div id="yzDurum"></div>`;
+    const bs=[...w.querySelectorAll(".yzb button")],kilit=m=>{bs.forEach(b=>b.disabled=true);$("yzDurum").innerHTML=`<p class="tamam">${m}</p>`};
+    if(benim){const i=+String(benim).split(":")[0];kilit("✓ Cevabın alındı. Ekrana bak!");bs[i]&&(bs[i].disabled=false,bs[i].style.outline="4px solid var(--nv)");return}
+    bs.forEach(b=>b.onclick=()=>{if(b.disabled)return;const ms=Math.min(YZ.sure*1000,Date.now()-yzT0),v=b.dataset.i+":"+ms;Canli.cevapYaz("yarisma_q"+(q+1),v);yer("yarisma_q"+(q+1),v);kilit("✓ Cevabın alındı. Ekrana bak!");b.disabled=false;b.style.outline="4px solid var(--nv)"});
+    yzSaat=setInterval(()=>{const e=$("yzSure");if(!e)return clearInterval(yzSaat);const n=kalan();e.textContent=n;if(!n){clearInterval(yzSaat);if(!yer("yarisma_q"+(q+1)))kilit("⏱ Süre doldu.")}},250);
+  }else{
+    const p=yzPuan(q),dogru=benim&&+String(benim).split(":")[0]===soru.d;
+    w.innerHTML=`<div class="et">Soru ${q+1} / ${YZ.sorular.length}</div><div class="yzSonuc" style="color:${dogru?"var(--ok)":"var(--bad)"}">${!benim?"Cevap vermedin":dogru?"Doğru! +"+p:"Olmadı"}</div><div class="yzPuan">Doğru cevap: <b>${HARF[soru.d]} ${esc(soru.o[soru.d])}</b><br>Toplam puanın: <b>${yzToplam(q+1)}</b></div>`;
+  }
+  if(!ad&&s<17){w.insertAdjacentHTML("beforeend",'<p style="font-size:14px;color:var(--mut);margin-top:14px">Sıralamada görünmek için takma ad yaz:</p>');adFormu()}
+}
 function slaytKart(m,canli){
   const k=document.createElement("div");k.className="kart";
-  const asama=m.a?`Aşama ${m.a} · ${window.ASAMALAR[m.a]}`:"Giriş";
+  if(m.etk==="yarisma"){k.innerHTML=`<div class="et">Kapanış</div><h2>🏆 Bilgi yarışması</h2>`;yarisma(k,canli);return k}
+  const asama=m.a?`Adım ${m.a} · ${window.ASAMALAR[m.a]}`:"Giriş";
   k.innerHTML=`<div class="et">${esc(asama)}</div><h2>${esc(m.etk?E[m.etk].soru:m.b)}</h2>${m.etk?"":`<p>${esc(m.kat)}</p>`}`;
   if(m.etk)k.appendChild(form(m.etk));
   if(m.nefes)k.appendChild(nefes());
@@ -130,10 +176,11 @@ function secimEkrani(){
   ana.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>modSec(b.dataset.m));
 }
 let sonCizilen=null;
-function egitmenle(){
+function egitmenle(zorla){
   const m=S[durum.i]||S[0];
   $("ilerle").style.width=((durum.i+1)/S.length*100)+"%";
-  if(sonCizilen===m.id)return; sonCizilen=m.id;
+  const anahtar=m.id+(m.etk==="yarisma"?":"+durum.s:"");
+  if(!zorla&&sonCizilen===anahtar)return; sonCizilen=anahtar;
   ana.innerHTML="";ana.appendChild(slaytKart(m,true));
 }
 function kendim(){
@@ -143,8 +190,53 @@ function kendim(){
 }
 function modSec(m){mod=m;try{sessionStorage.setItem("lgs_mod",m)}catch(e){}$("mod").hidden=false;$("mod").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));m==="e"?egitmenle():kendim();scrollTo(0,0)}
 $("mod").querySelectorAll("button").forEach(b=>b.onclick=()=>modSec(b.dataset.m));
-Canli.durumDinle(d=>{durum={i:+d.i||0,s:+d.s||0};if(mod==="e")egitmenle()});
-mod?modSec(mod):secimEkrani();
+// ---- yardımcı öğretmen modu (PIN) ----
+let ogrMod=false,tum={},pano={},onay={},gizli={bulut1:{},bulut2:{}};
+const {temizKelime}=window.Yardim;
+function ogrCiz(){
+  if(!ogrMod)return;
+  const m=S[durum.i]||S[0],d=m.etk?E[m.etk]:null;
+  let h=`<div class="ogrUst"><span>Öğretmen modu</span><button id="ogrCik">Çıkış</button></div><div class="kart ogr"><div class="et">Ekrandaki slayt · ${durum.i+1} / ${S.length}</div><h2>${esc(m.b)}</h2>`;
+  if(d&&d.tur==="pano"){
+    const p=pano[m.etk]||{},o=onay[m.etk]||{},l=Object.entries(p).sort((a,b)=>(a[1].t||0)-(b[1].t||0));
+    h+=`<p><b>${l.length}</b> yazı · <b>${Object.keys(o).length}</b> onaylı. Onayladıkların ekrana düşer.</p>`+(l.map(([id,v])=>`<div class="oge"><span>${esc(v.m)}</span><button class="${o[id]?"kaldir":""}" data-id="${esc(id)}" data-v="${o[id]?0:1}">${o[id]?"Kaldır":"Onayla"}</button></div>`).join("")||'<p style="color:var(--mut)">Henüz yazı yok.</p>');
+  }else if(d&&d.tur==="bulut"){
+    const c=tum[m.etk]||{},g=gizli[m.etk]||{},say={};Object.values(c).forEach(v=>{const w=temizKelime(v);if(w)say[w]=(say[w]||0)+1});
+    const l=Object.entries(say).sort((a,b)=>b[1]-a[1]);
+    h+=`<p><b>${Object.keys(c).length}</b> yanıt. Uygunsuz kelimeyi gizle; ekrandan kalkar.</p>`+(l.map(([w,n])=>`<div class="oge"><span style="${g[w]?"text-decoration:line-through;opacity:.5":""}">${esc(w)} · ${n}</span><button class="${g[w]?"kaldir":"gizle"}" data-w="${esc(w)}" data-v="${g[w]?0:1}">${g[w]?"Göster":"Gizle"}</button></div>`).join("")||'<p style="color:var(--mut)">Henüz kelime yok.</p>');
+  }else if(d){
+    const k=m.etk==="yarisma"?(durum.s===0?"yarisma_ad":"yarisma_q"+Math.ceil(durum.s/2)):m.etk;
+    h+=`<p><b>${Object.keys(tum[k]||{}).length}</b> yanıt geldi. Bu slaytta yapman gereken bir şey yok.</p>`;
+  }else h+='<p style="color:var(--mut)">Bu slaytta yapman gereken bir şey yok. Pano (tek adım) ve kelime bulutu slaytlarında burası kendiliğinden açılır.</p>';
+  ana.innerHTML=h+"</div>";
+  $("ogrCik").onclick=()=>{ogrMod=false;try{sessionStorage.removeItem("lgs_ogr")}catch(e){}$("mod").hidden=false;Canli.katil();mod?modSec(mod):secimEkrani()};
+  ana.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>Canli.onayYaz(m.etk,b.dataset.id,b.dataset.v==="1"));
+  ana.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>Canli.gizleYaz(m.etk,b.dataset.w,b.dataset.v==="1"));
+}
+let dinliyor=false;
+function ogrBasla(){
+  ogrMod=true;try{sessionStorage.setItem("lgs_ogr","1")}catch(e){}
+  $("mod").hidden=true;Canli.ayril();
+  if(!dinliyor){dinliyor=true;
+    Canli.tumCevaplarDinle(v=>{tum=v;ogrCiz()});
+    Canli.panoDinle("adim",v=>{pano.adim=v;ogrCiz()});Canli.onayDinle("adim",v=>{onay.adim=v;ogrCiz()});
+    ["bulut1","bulut2"].forEach(e=>Canli.gizliDinle(e,v=>{gizli[e]=v;ogrCiz()}));
+  }
+  ogrCiz();scrollTo(0,0);
+}
+$("ogrGiris").onclick=()=>{
+  ana.innerHTML=`<div class="kart"><div class="et">Yardımcı öğretmen</div><h2>Öğretmen girişi</h2><p>Pano yazılarını onaylamak ve kelime gizlemek için PIN'i gir.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><button class="gonder" id="pinBtn">Giriş</button><div class="uyari" id="pinHata"></div><button class="ogrGiris" id="pinVazgec">Vazgeç</button></div>`;
+  $("mod").hidden=true;sonCizilen=null;
+  $("pinVazgec").onclick=()=>{$("mod").hidden=!mod;mod?modSec(mod):secimEkrani()};
+  const g=()=>{const p=$("pin").value.trim();$("pinHata").textContent="";
+    if(p!==String(A.ogretmenPin)){$("pinHata").textContent="PIN yanlış.";return}
+    ogrBasla()};
+  $("pinBtn").onclick=g;$("pin").onkeydown=e=>{if(e.key==="Enter")g()};$("pin").focus();
+};
+Canli.durumDinle(d=>{durum={i:+d.i||0,s:+d.s||0};if(ogrMod)ogrCiz();else if(mod==="e")egitmenle()});
+let ogrKayit=null;try{ogrKayit=sessionStorage.getItem("lgs_ogr")}catch(e){}
+if(ogrKayit)ogrBasla();
+else mod?modSec(mod):secimEkrani();
 if(Canli.deneme)$("alt").textContent="Deneme modu · Yanıtların isimsizdir.";
 })();
 </script>

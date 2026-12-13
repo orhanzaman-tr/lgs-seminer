@@ -81,11 +81,14 @@
     tumCevaplarDinle: cb => arka.on(KOK + "/cevaplar", v => cb(v || {})),
     panoEkle: (etk, metin) => arka.set(KOK + "/pano/" + etk + "/" + kid, { m: String(metin).slice(0, 120), t: Date.now() }),
     panoDinle: (etk, cb) => arka.on(KOK + "/pano/" + etk, v => cb(v || {})),
-    onayYaz: (etk, id, v) => arka.set(KOK + "/onay/" + etk + "/" + id, v ? true : null),
-    onayDinle: (etk, cb) => arka.on(KOK + "/onay/" + etk, v => cb(v || {})),
-    gizleYaz: (etk, kelime, v) => arka.set(KOK + "/gizli/" + etk + "/" + encodeURIComponent(kelime).replace(/\./g, "%2E"), v ? true : null),
-    gizliDinle: (etk, cb) => arka.on(KOK + "/gizli/" + etk, v => { const o = {}; Object.keys(v || {}).forEach(k => o[decodeURIComponent(k)] = true); cb(o); }),
+    // Onay ve gizleme kayıtları "PIN|1" / "PIN|0" metni olarak cevaplar/_onay_<etk> ve
+    // cevaplar/_gizli_<etk> altına yazılır; PIN'i bilen yardımcı öğretmen girişsiz yazabilir.
+    onayYaz: (etk, id, v) => arka.set(KOK + "/cevaplar/_onay_" + etk + "/" + id, String(A.ogretmenPin || "") + "|" + (v ? 1 : 0)),
+    onayDinle: (etk, cb) => arka.on(KOK + "/cevaplar/_onay_" + etk, v => { const o = {}; Object.entries(v || {}).forEach(([k, x]) => { if (x === String(A.ogretmenPin || "") + "|1") o[k] = true; }); cb(o); }),
+    gizleYaz: (etk, kelime, v) => arka.set(KOK + "/cevaplar/_gizli_" + etk + "/" + encodeURIComponent(kelime).replace(/\./g, "%2E"), String(A.ogretmenPin || "") + "|" + (v ? 1 : 0)),
+    gizliDinle: (etk, cb) => arka.on(KOK + "/cevaplar/_gizli_" + etk, v => { const o = {}; Object.entries(v || {}).forEach(([k, x]) => { if (x === String(A.ogretmenPin || "") + "|1") o[decodeURIComponent(k)] = true; }); cb(o); }),
     katil: () => arka.set(KOK + "/katilim/" + kid, Date.now()),
+    ayril: () => arka.set(KOK + "/katilim/" + kid, null),
     // deneme modunda örnek yanıt üretmek için (yalnızca deneme)
     simCevap: (etk, id, v) => arka.set(KOK + "/cevaplar/" + etk + "/" + id, v),
     simPano: (etk, id, m) => arka.set(KOK + "/pano/" + etk + "/" + id, { m, t: Date.now() }),

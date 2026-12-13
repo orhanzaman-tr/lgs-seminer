@@ -17,6 +17,9 @@ window.AYAR = {
   oturum: "lgs-2026-12-16",
   // Kumandada ve sunum ekranında giriş yapacak eğitmen e-postası
   egitmenEposta: "orhanzaman@gmail.com",
+  // Yardımcı öğretmen: öğrenci sayfasının altındaki "Öğretmen girişi" ile PIN girerek
+  // pano yazılarını onaylar ve kelime gizler (slaytları yönetemez).
+  ogretmenPin: "1299",
   // Kapak ve alt bilgi
   baslik: "LGS'ye Giden Yol",
   okul: "Aydın Şehit Orkun Alparslan Anadolu İmam Hatip Lisesi",

@@ -310,7 +310,62 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 #giris input{width:100%;padding:9px;margin:4px 0;border:1px solid var(--line);border-radius:8px;font:inherit}
 #giris button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 14px;background:var(--tq);color:#fff;cursor:pointer}
 #giris .ikinci{background:var(--bg);color:var(--ink)}
+body.karart::after{content:"";position:fixed;inset:0;background:#000;z-index:100}
 #durumYazi{position:fixed;left:10px;bottom:8px;font-size:12px;color:#6c7a8e;z-index:40}
+
+/* --- 13 Aralık eklemeleri --- */
+#cizgi .d{width:190px}
+.ucadim{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ucadim>div{border:1px solid var(--line);border-top:8px solid var(--tq);border-radius:16px;padding:24px 26px;background:#fff;box-shadow:0 8px 22px rgba(14,37,81,.06)}
+.ucadim>div:nth-child(2){border-top-color:var(--nv)}.ucadim>div:nth-child(3){border-top-color:var(--amb)}
+.ucadim .no{width:56px;height:56px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font:800 26px Montserrat}
+.ucadim>div:nth-child(2) .no{background:var(--nv)}.ucadim>div:nth-child(3) .no{background:var(--amb)}
+.ucadim h4{font:800 30px/1.15 Montserrat;color:var(--nv);margin:16px 0 12px}
+.ucadim p{font-size:23px;color:var(--ink);margin:8px 0;font-style:italic}
+.donusum{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;gap:14px}
+.dn2{display:grid;grid-template-columns:1fr 34px 1.25fr;gap:10px;align-items:center;font-size:21px;line-height:1.3}
+.dn2 .kc{background:#F6F7F9;border-radius:12px;padding:12px 14px;color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(229,83,75,.6)}
+.dn2 .as{background:var(--soft);border:2px solid var(--tq);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--nv)}
+.dn2 i{font-style:normal;font-weight:800;color:var(--tq);font-size:28px;text-align:center}
+.duvar .golge.asl{opacity:.24;transform:translateX(-45%) scale(1.15)}
+.cfoto{position:absolute;right:84px;top:26px;width:200px;margin:0;z-index:2}
+.cfoto img{width:100%;border-radius:12px;display:block;box-shadow:0 10px 26px rgba(14,37,81,.18);filter:grayscale(1)}
+.cfoto figcaption{font-size:14px;color:var(--mut);margin-top:6px;text-align:right}
+.hon-yan{width:560px!important;grid-template-columns:200px 1fr;display:grid!important;gap:18px;align-items:start}
+.afoto img{width:200px;height:540px;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 26px rgba(14,37,81,.18)}
+.hkart{display:grid;gap:18px}
+.insan{font-size:72px!important;left:712px!important;bottom:70px!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#honnold.tirman .insan{bottom:400px!important}
+.rmask{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;opacity:.85}
+.vzg{max-height:600px;max-width:100%;border-radius:16px;box-shadow:0 14px 40px rgba(14,37,81,.15);animation:vbel 1.8s ease both}
+@keyframes vbel{from{opacity:0;transform:scale(.96)}}
+/* yarışma */
+.yz-soru{font:800 46px/1.2 Montserrat;color:var(--nv);margin:0 0 26px;max-width:1150px}
+.yz-sec{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.yz-sec div{position:relative;border-radius:16px;padding:26px 30px 26px 92px;color:#fff;font:800 32px/1.2 Montserrat;min-height:110px;display:flex;align-items:center;transition:opacity .6s,transform .6s;overflow:hidden}
+.yz-sec div b{position:absolute;left:26px;top:50%;transform:translateY(-50%);font-size:40px}
+.yz-sec div em{position:absolute;right:22px;top:50%;transform:translateY(-50%);font:800 30px Montserrat;font-style:normal}
+.yz-sec div i{position:absolute;left:0;bottom:0;height:8px;background:rgba(255,255,255,.55);width:0;transition:width 1.6s}
+.yz-sec .k0{background:#E21B3C}.yz-sec .k1{background:#1368CE}.yz-sec .k2{background:#C88A00}.yz-sec .k3{background:#26890C}
+.yz-sec.cevap div:not(.dogru){opacity:.28}
+.yz-sec.cevap div.dogru{transform:scale(1.02);box-shadow:0 0 0 6px rgba(46,158,91,.35)}
+.yz-sure{position:absolute;right:0;top:-120px;width:110px;height:110px;border-radius:50%;border:8px solid var(--tq);display:grid;place-items:center;font:800 44px Montserrat;color:var(--nv);background:#fff}
+.yz-sure.bitti{border-color:var(--bad);color:var(--bad)}
+.yz-alt{display:flex;justify-content:space-between;margin-top:18px;font-size:20px;color:var(--mut)}
+.yz-iki{display:grid;grid-template-columns:1.35fr 1fr;gap:34px}
+.yz-lider{display:grid;gap:10px}
+.yz-lider div{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 16px;font:700 24px Montserrat;color:var(--nv);animation:bel .6s both}
+.yz-lider div:nth-child(1){background:#FFF4D6}.yz-lider div b{font-size:26px}
+.yz-adlar{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.yz-adlar span{background:var(--soft);color:var(--tq2);border-radius:99px;padding:10px 18px;font:700 22px Montserrat;animation:bel .5s both}
+.yz-kursu{display:flex;align-items:flex-end;justify-content:center;gap:26px;height:520px}
+.yz-kursu div{width:280px;text-align:center;font:800 28px Montserrat;color:var(--nv)}
+.yz-kursu div i{display:block;border-radius:14px 14px 0 0;margin-top:12px;color:#fff;font:800 60px/1 Montserrat;font-style:normal;padding-top:24px;animation:kur 1.4s cubic-bezier(.2,.8,.2,1) both}
+.yz-kursu div small{display:block;font:600 22px Inter;color:var(--mut)}
+@keyframes kur{from{transform:scaleY(0);transform-origin:bottom}}
+.odakS{display:grid;grid-template-columns:340px 1fr 330px;gap:44px;align-items:center;height:100%}
+.ytDaire{width:330px;height:330px;border-radius:50%;border:12px solid var(--bad);display:grid;place-items:center;text-align:center;padding:34px;transform:rotate(-8deg);background:#FFF5F4;box-shadow:0 10px 30px rgba(229,83,75,.18)}
+.ytDaire span{font:800 34px/1.2 Montserrat;color:var(--bad)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -364,29 +419,29 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
   <div class="gv"><div class="bulut" data-sonuc="bulut1"></div></div>
 </section>
 
-<!-- 3 ANKET -->
-<section class="s" id="anket" data-id="anket">
-  <div class="sb"><div class="et">İhtiyaç analizi · 52 anket</div><h2>Siz konuştunuz</h2><div class="alt">Arkadaşlarınızın isimsiz cevapları. Bugünkü sunum bunun üzerine kurulu.</div></div>
-  <div class="gv" style="top:250px"><div class="anket">
-    <div data-a="1"><h4>Seni en çok ne zorluyor?</h4><div id="an1"></div></div>
-    <div data-a="2"><h4>LGS'yi düşününce (1 rahat · 5 çok kaygılı)</h4><div class="dikey" id="an2"></div><div class="dikeyalt"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p style="font-size:19px;color:var(--mut);margin:14px 0 0"><span class="buyuk">%62</span>&nbsp; 4 ya da 5 dedi</p></div>
-    <div data-a="3"><h4>En çok konuşmak istediğin</h4><div id="an3"></div></div>
+<!-- 3 ZORLUK -->
+<section class="s" id="zorluk" data-id="zorluk">
+  <div class="sb"><div class="et">Giriş</div><h2>Öğrenciler en çok neyde zorlanır?</h2><div class="alt">Bugün bunları üç adımda konuşacağız.</div></div>
+  <div class="gv" style="top:250px"><div class="ucadim">
+    <div data-a="1"><b class="no">1</b><h4>Hedef belirleme</h4><p>“Hedefim net değil.”</p><p>“Hangi lise, her derste kaç net?”</p></div>
+    <div data-a="2"><b class="no">2</b><h4>Strateji belirleme</h4><p>“Zamanımı planlayamıyorum.”</p><p>“Konuları yetiştiremiyorum.”</p><p>“Odaklanamıyorum.”</p></div>
+    <div data-a="3"><b class="no">3</b><h4>Keyif ve verimli döngü</h4><p>“Sınav kaygım var.”</p><p>“Motivasyonum düşüyor.”</p><p>“Netlerim artmıyor.”</p></div>
   </div></div>
 </section>
 
 <!-- 4 A1 -->
-<section class="s asamaK" id="a1" data-id="a1" data-asama="1" data-ank="Anketten: %62 kaygı zorluyor · %48 konuşmak istiyor" data-alt="Kaygıyı tanımak, yönetmek, onu yakıta çevirmek"></section>
+<section class="s asamaK" id="a3" data-id="a3" data-asama="3" data-ank="“Kaygım var, motivasyonum düşüyor, netlerim artmıyor.”" data-alt="Kaygıyı heyecana çevir, yolun tadını çıkar, verimli döngüye gir"></section>
 
 <!-- 5 KAYGI OYLAMA -->
 <section class="s" id="kaygi" data-id="kaygi">
-  <div class="sb"><div class="et">Aşama 1 · Kaygı</div><h2>Kaygın en çok ne zaman yükseliyor?</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Kaygın en çok ne zaman yükseliyor?</h2></div>
   <div class="mini"><div class="qr"></div><div><b>Oyla</b>Telefonundan<div class="yanit" style="margin:4px 0 0"><span data-say="kaygi">0</span> yanıt</div></div></div>
-  <div class="gv"><div class="oy" data-sonuc="kaygi"></div><div class="panel" style="margin-top:34px"><small>Anketten</small>%62'niz “beni en çok sınav kaygısı zorluyor” dedi.</div></div>
+  <div class="gv"><div class="oy" data-sonuc="kaygi"></div><div class="panel" style="margin-top:34px"><small>Biliyor muydun?</small>Öğrencilerin en çok zorlandığı konuların başında sınav kaygısı gelir.</div></div>
 </section>
 
 <!-- 6 TERS U -->
 <section class="s" id="tersu" data-id="tersu">
-  <div class="sb"><div class="et">Aşama 1 · Kaygı</div><h2>Biraz kaygı iyidir</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Sınav kaygısı diye bir şey yoktur</h2></div>
   <div class="gv" style="top:180px">
     <svg viewBox="0 0 1430 600">
       <line x1="80" y1="520" x2="1380" y2="520" stroke="#DCE2EC" stroke-width="3"/><line x1="80" y1="40" x2="80" y2="520" stroke="#DCE2EC" stroke-width="3"/>
@@ -407,17 +462,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 7 KEDİ -->
 <section class="s" id="kedi" data-id="kedi">
-  <div class="sb"><div class="et">Aşama 1 · Kaygı</div><h2>Kedi mi, aslan mı?</h2></div>
-  <div class="mini"><div class="qr"></div><div><b>Oyla</b>3 cümle<div class="yanit" style="margin:4px 0 0"><span data-say="kedi">0</span> yanıt</div></div></div>
-  <div class="gv"><div class="kedi">
-    <div class="duvar"><div class="isik"></div><div class="golge kd">🐈</div><div class="golge asl">🦁</div><div class="gercek">🐈</div></div>
-    <div><div class="yok" data-sonuc="kedi"></div><div class="panel" data-a="2" style="font-size:24px"><small>Böyle söyle</small>“Hiçbir şey bilmiyorum” değil: “Üslü ifadelerde eksiğim var; bu hafta 40 soru çözeceğim.”</div></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Kedi mi, aslan mı?</h2><div class="alt">Kendimize söylediğimiz cümleler bizi küçültür ya da büyütür.</div></div>
+  <div class="mini"><div class="qr"></div><div><b>Oyla</b>4 cümle<div class="yanit" style="margin:4px 0 0"><span data-say="kedi">0</span> yanıt</div></div></div>
+  <div class="gv" style="top:250px"><div class="kedi">
+    <div class="duvar"><div class="isik"></div><div class="golge asl">🦁</div><div class="gercek">🐈</div></div>
+    <div style="position:relative">
+      <div class="yok" data-sonuc="kedi"></div>
+      <div class="donusum" data-a="1">
+        <div class="dn2"><span class="kc">🐈 “Ben zaten yapamam.”</span><i>→</i><span class="as">🦁 “Bu konuda eksiğim var; bu hafta o konudan 40 soru çözeceğim.”</span></div>
+        <div class="dn2"><span class="kc">🐈 “Herkes benden iyi.”</span><i>→</i><span class="as">🦁 “Geçen ayki netimi geçmeye bakarım.”</span></div>
+        <div class="dn2"><span class="kc">🐈 “Bu sınav hayatımı belirleyecek.”</span><i>→</i><span class="as">🦁 “Bu bir basamak; elimden geleni yapacağım.”</span></div>
+        <div class="panel" style="font-size:24px;margin-top:6px"><small>Aslan cümlesi</small>Somuttur (ne eksik, belli) ve bir eylem içerir.</div>
+      </div>
+    </div>
   </div></div>
 </section>
 
 <!-- 8 HEYECAN -->
 <section class="s" id="heyecan" data-id="heyecan">
-  <div class="sb"><div class="et">Aşama 1 · Kaygı</div><h2>Kalbin hızlı atıyorsa vücudun hazırlanıyor</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Kalbin hızlı atıyorsa vücudun hazırlanıyor</h2></div>
   <div class="gv"><div class="heyecan">
     <div style="text-align:center"><span class="kalp">❤</span><div style="font-size:22px;color:var(--mut);margin-top:10px">çarpıntı · terleme · mide kıpırtısı</div></div>
     <div>
@@ -429,16 +492,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 9 NEFES -->
 <section class="s" id="nefes" data-id="nefes">
-  <div class="sb"><div class="et">Aşama 1 · Kaygı · Hep birlikte</div><h2>Bir dakika nefes</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü · Hep birlikte</div><h2>Bir dakika nefes</h2></div>
   <div class="gv"><div class="nefes"><div class="daire" id="daire">Hazır mısın?</div><div class="nefesalt" id="nefesAlt">4 say al · 4 say tut · 6 say ver</div></div></div>
 </section>
 
 <!-- 10 A2 -->
-<section class="s asamaK" id="a2" data-id="a2" data-asama="2" data-ank="Anketten: %38 lise türleri ve tercih süreci" data-alt="Kıyıyı görmek: yüksek, gerçekçi, net bir hedef"></section>
+<section class="s asamaK" id="a1" data-id="a1" data-asama="1" data-ank="“Hedefim net değil.”" data-alt="Kıyıyı görmek: yüksek, gerçekçi, net bir hedef"></section>
 
 <!-- 11 CHADWICK -->
 <section class="s" id="chad" data-id="chadwick">
-  <div class="sb"><div class="et">Aşama 2 · Hedef · 4 Temmuz 1952</div><h2>Okyanusu gerçekten yüzen bir kadın</h2><div class="alt">Florence Chadwick · Manş'ı iki yönde yüzen ilk kadın (1950–1951)</div></div>
+  <figure class="cfoto"><img src="chadwick.jpg" alt="Florence Chadwick"><figcaption>Florence Chadwick</figcaption></figure>
+  <div class="sb"><div class="et">Adım 1 · Hedef belirleme · 4 Temmuz 1952</div><h2>Okyanusu gerçekten yüzen bir kadın</h2><div class="alt">Florence Chadwick · Manş'ı iki yönde yüzen ilk kadın (1950–1951)</div></div>
   <div class="gv" style="top:230px"><div class="harita">
     <svg viewBox="0 0 1430 560">
       <defs><linearGradient id="deniz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2B6CA3"/><stop offset="1" stop-color="#0E2551"/></linearGradient>
@@ -465,7 +529,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 <section class="s" id="sis" data-id="sis">
   <div class="gok"><div class="gunes"></div></div><div class="kiyi"></div><div class="sisk" id="sisKatman"></div>
   <div class="s-ic">
-    <div class="sb"><div class="et">Aşama 2 · Hedef</div><h2>Hedefin ne kadar net?</h2><div class="alt">1 = sis · 10 = berrak gökyüzü</div></div>
+    <div class="sb"><div class="et">Adım 1 · Hedef belirleme</div><h2>Hedefin ne kadar net?</h2><div class="alt">1 = sis · 10 = berrak gökyüzü</div></div>
     <div style="display:grid;grid-template-columns:330px 1fr;gap:50px;margin-top:40px;align-items:end">
       <div><div class="ort" id="sisOrt">–</div><div style="font-size:22px;color:var(--mut)">ortalama · <span data-say="sis">0</span> yanıt</div></div>
       <div class="olc" data-sonuc="sis"></div>
@@ -476,7 +540,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 13 YGN -->
 <section class="s" id="ygn" data-id="ygn">
-  <div class="sb"><div class="et">Aşama 2 · Hedef</div><h2>Yüksek · Gerçekçi · Net</h2></div>
+  <div class="sb"><div class="et">Adım 1 · Hedef belirleme</div><h2>Yüksek · Gerçekçi · Net</h2></div>
   <div class="gv" style="top:190px">
     <div class="ygn3"><div class="kart"><b>Yüksek</b><span>Seni zorlasın; “idare eder” değil.</span></div><div class="kart"><b>Gerçekçi</b><span>Bugünkü netlerinden yola çık.</span></div><div class="kart"><b>Net</b><span>Lise türü + ders ders net hedefi.</span></div></div>
     <div class="netler" id="netler"></div>
@@ -486,7 +550,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 14 LİSE -->
 <section class="s" id="lise" data-id="lise">
-  <div class="sb"><div class="et">Aşama 2 · Hedef</div><h2>Hangi kıyı? Lise türleri</h2></div>
+  <div class="sb"><div class="et">Adım 1 · Hedef belirleme</div><h2>Hangi kıyı? Lise türleri</h2></div>
   <div class="gv" style="top:200px">
     <div class="lise">
       <div class="kart"><b>Fen Lisesi</b><span>Fen ve matematik ağırlıklı. LGS puanıyla öğrenci alır.</span></div>
@@ -500,82 +564,76 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 </section>
 
 <!-- 15 A3 -->
-<section class="s asamaK" id="a3" data-id="a3" data-asama="3" data-ank="Anketten: %46 verimli çalışma · açık uçlu 1. sıra: odaklanma" data-alt="Büyük hedefi parçala, en zor yere en çok prova"></section>
+<section class="s asamaK" id="a2" data-id="a2" data-asama="2" data-ank="“Zamanımı planlayamıyorum, odaklanamıyorum.”" data-alt="Büyük hedefi parçala; zor ve korkutan yere en çok prova"></section>
 
 <!-- 16 HONNOLD -->
 <section class="s" id="honnold" data-id="honnold">
-  <div class="sb"><div class="et">Aşama 3 · Strateji</div><h2>Alex Honnold ve El Capitan</h2></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme</div><h2>Alex Honnold ve El Capitan</h2></div>
   <div class="gv" style="top:180px;bottom:100px">
     <div class="hon">
       <div class="k"><b>330 m</b><i style="--h:206px"></i><span>Eyfel Kulesi</span></div>
       <div class="k"><b>828 m</b><i style="--h:515px"></i><span>Burj Halife</span></div>
       <div class="k"><b>≈ 900 m</b><i style="--h:560px"></i><span>El Capitan</span></div>
-      <div class="insan">🧗</div>
+      <div class="insan">🧗‍♂️</div>
     </div>
     <div class="hon-yan">
+      <div class="afoto"><img src="alex.jpg" alt="Alex Honnold"></div>
+      <div class="hkart">
       <div class="kart" data-a="1"><b>3 Haziran 2017</b><span>İpsiz, tek başına, yaklaşık 4 saatte zirvede.</span></div>
       <div class="kart" data-a="2"><b>Şans değil, hazırlık</b><span>8 yıllık hayal. Bir yılda yüzlerce saat ipli prova; binlerce el-ayak hareketini ezberledi.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 17 ROTA -->
 <section class="s" id="rota" data-id="rota">
-  <div class="sb"><div class="et">Aşama 3 · Strateji · Freerider rotası</div><h2>En zor yere en çok prova</h2></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme · El Capitan</div><h2>Zor ve korkutan yere en çok prova</h2></div>
   <div class="gv" style="top:190px">
     <svg viewBox="0 0 560 600">
-      <defs><linearGradient id="kaya" x1="0" x2="1"><stop offset="0" stop-color="#8E979F"/><stop offset=".5" stop-color="#B5BCC2"/><stop offset="1" stop-color="#7D868E"/></linearGradient></defs>
-      <path d="M60 600 C 80 420 40 300 120 160 C 170 70 240 20 300 10 C 380 0 430 60 470 150 C 520 270 500 430 530 600Z" fill="url(#kaya)"/>
-      <path id="rotaYol" class="rcizgi" d="M240 590 C 230 530 280 500 260 450 C 240 400 300 380 290 330 C 280 280 230 260 250 210 C 270 160 330 150 320 100 C 315 70 300 40 305 15"/>
+      <defs><clipPath id="rkirp"><rect width="560" height="600" rx="18"/></clipPath></defs>
+      <g clip-path="url(#rkirp)"><image href="elcap.jpg" x="0" y="0" width="560" height="600" preserveAspectRatio="xMinYMid slice"/><rect width="560" height="600" fill="#0E2551" opacity=".12"/></g>
+      <path class="rmask" d="M330 540 C 320 480 360 450 340 400 C 320 350 370 320 360 270 C 350 220 300 200 320 160 C 340 120 370 110 360 72"/>
+      <path id="rotaYol" class="rcizgi" d="M330 540 C 320 480 360 450 340 400 C 320 350 370 320 360 270 C 350 220 300 200 320 160 C 340 120 370 110 360 72"/>
       <g id="rnoklar"></g>
     </svg>
     <div id="rkartlar"></div>
-    <div class="panel" data-a="4" style="position:absolute;left:600px;right:0;bottom:-30px;font-size:25px"><small>Senin için</small>Büyük hedefi parçalara böl. En zor dersine en çok tekrarı ayır.</div>
+    <div class="panel" data-a="4" style="position:absolute;left:600px;right:0;bottom:-30px;font-size:25px"><small>Senin için</small>Büyük hedefi parçalara böl. En zor dersine de, seni korkutan konuya da en çok tekrarı ayır.</div>
   </div>
 </section>
 
 <!-- 18 BOULDER -->
 <section class="s" id="boulder" data-id="boulder">
-  <div class="sb"><div class="et">Aşama 3 · Strateji</div><h2>Senin “Boulder Problemi” hangi ders?</h2></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme</div><h2>Senin “Boulder Problemi” hangi ders?</h2></div>
   <div class="mini"><div class="qr"></div><div><b>Oyla</b>Telefonundan<div class="yanit" style="margin:4px 0 0"><span data-say="boulder">0</span> yanıt</div></div></div>
   <div class="gv"><div class="oy" data-sonuc="boulder"></div><div style="font-size:23px;color:var(--mut);margin-top:24px">En çok çıkan ders → haftalık planda en çok blok.</div></div>
 </section>
 
 <!-- 19 ODAK -->
 <section class="s" id="odak" data-id="odak">
-  <div class="sb"><div class="et">Aşama 3 · Strateji · Verimli çalışma</div><h2>Odak: telefon nerede?</h2></div>
-  <div class="gv"><div class="odak">
-    <div class="oda"><div class="baska">Başka oda</div><div class="masa"></div><div class="kitap">📘</div><div class="tel">📱</div>
-      <div id="odakNot" style="position:absolute;left:40px;top:30px;font:700 26px Montserrat;color:var(--nv);max-width:560px"></div></div>
-    <div class="dkt"><div class="tr"><div class="f" id="dktF"></div></div><b id="dktY">–</b><span>dikkat kapasitesi</span></div>
-    <div class="odak3" data-a="3" style="grid-column:1/-1">
-      <svg viewBox="0 0 300 300" style="width:380px"><circle cx="150" cy="150" r="120" fill="none" stroke="#EAF6F6" stroke-width="40"/><circle cx="150" cy="150" r="120" fill="none" stroke="#13A09F" stroke-width="40" stroke-dasharray="628.3 753.98" transform="rotate(-90 150 150)"/><circle cx="150" cy="150" r="120" fill="none" stroke="#E9A23B" stroke-width="40" stroke-dasharray="125.66 753.98" stroke-dashoffset="-628.3" transform="rotate(-90 150 150)"/><text x="150" y="145" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" fill="#0E2551">25 + 5</text><text x="150" y="185" text-anchor="middle" font-family="Inter" font-size="20" fill="#5B6B82">dk çalış · dk mola</text></svg>
-      <div style="display:grid;gap:18px"><div class="kart"><b>Telefon başka odada</b><span>Masada ekranı ters dursa bile dikkati çeker (Ward ve ark., 2017).</span></div><div class="kart"><b>5 dakika kuralı</b><span>Başlayamıyorsan “sadece 5 dakika” de ve başla. Başlamak en zor kısım.</span></div><div class="kart"><b>Yanlış defteri</b><span>Her yanlışı konusuyla yaz; haftada bir yeniden çöz.</span></div></div>
-    </div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme · Verimli çalışma</div><h2>Telefon mutlaka başka odada</h2></div>
+  <div class="gv" style="top:230px"><div class="odakS">
+    <svg viewBox="0 0 300 300" style="width:340px"><circle cx="150" cy="150" r="120" fill="none" stroke="#EAF6F6" stroke-width="40"/><circle cx="150" cy="150" r="120" fill="none" stroke="#13A09F" stroke-width="40" stroke-dasharray="628.3 753.98" transform="rotate(-90 150 150)"/><circle cx="150" cy="150" r="120" fill="none" stroke="#E9A23B" stroke-width="40" stroke-dasharray="125.66 753.98" stroke-dashoffset="-628.3" transform="rotate(-90 150 150)"/><text x="150" y="145" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" fill="#0E2551">25 + 5</text><text x="150" y="185" text-anchor="middle" font-family="Inter" font-size="20" fill="#5B6B82">dk çalış · dk mola</text></svg>
+    <div style="display:grid;gap:18px"><div class="kart" style="border-left-color:var(--bad)"><b>📱 Telefon başka odada</b><span>Masada, ekranı ters dursa bile dikkati çeker (Ward ve ark., 2017). Sessize almak yetmez; başka odaya.</span></div><div class="kart"><b>5 dakika kuralı</b><span>Başlayamıyorsan “sadece 5 dakika” de ve başla. Başlamak en zor kısım.</span></div><div class="kart"><b>Yanlış defteri</b><span>Her yanlışı konusuyla yaz; haftada bir yeniden çöz.</span></div></div>
+    <div class="ytDaire"><span>“YouTube'dan konu izliyorum!”</span></div>
   </div></div>
 </section>
 
 <!-- 20 HAFTA -->
 <section class="s" id="hafta" data-id="hafta">
-  <div class="sb"><div class="et">Aşama 3 · Strateji</div><h2>Haftalık plan: Boulder'a en çok blok</h2><div class="alt">Örnek: Boulder dersin Matematik ise</div></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme</div><h2>Haftalık plan: Boulder'a en çok blok</h2><div class="alt">Örnek: Boulder dersin Matematik ise</div></div>
   <div class="gv" style="top:240px"><div class="hafta" id="haftaIz"></div><div class="lej" id="lej"></div></div>
 </section>
 
-<!-- 21 A4 -->
-<section class="s asamaK" id="a4" data-id="a4" data-asama="4" data-ank="Anketten: %37 sınav günü ve sınav anı · %29 sonuçlar zorluyor" data-alt="Adım adım tırmanmak; duraklamada bırakmamak"></section>
-
-<!-- 22 GAYRET -->
-<section class="s" id="gayret" data-id="gayret">
-  <div class="sb"><div class="et">Aşama 4 · Gayret</div><h2>Adım adım, birlikte</h2></div>
-  <div class="gv"><div class="gayret">
-    <div class="sahneK" id="karinca"><div class="etk">Karıncalar köprü kurar</div><div class="ucurum" style="left:0"></div><div class="ucurum" style="right:0"></div></div>
-    <div class="sahneK" id="ordek" data-a="1"><div class="etk">Ördek yavruları basamağı tek tek çıkar</div><div class="basamak"></div></div>
-  </div></div>
+<!-- 22 VAZGEÇME -->
+<section class="s" id="vazgecme" data-id="vazgecme">
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Asla vazgeçme</h2></div>
+  <div class="gv" style="top:170px;bottom:105px;display:grid;place-items:center"><img class="vzg" src="vazgecme.jpg" alt="Yutulmak üzereyken pes etmeyen kurbağa"></div>
 </section>
 
 <!-- 23 PLATO -->
 <section class="s" id="plato" data-id="plato">
-  <div class="sb"><div class="et">Aşama 4 · Gayret</div><h2>Ölü noktalar</h2><div class="alt">Kazanım Değerlendirme netleri (örnek)</div></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Ölü noktalar</h2><div class="alt">Kazanım Değerlendirme netleri (örnek)</div></div>
   <div class="gv" style="top:240px">
     <svg viewBox="0 0 1430 520">
       <line x1="80" y1="460" x2="1400" y2="460" stroke="#DCE2EC" stroke-width="3"/>
@@ -592,7 +650,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 24 SONUÇ -->
 <section class="s" id="sonuc" data-id="sonuc">
-  <div class="sb"><div class="et">Aşama 4 · Gayret</div><h2>Sonucun gelince ilk ne yaparsın?</h2></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme</div><h2>Sonucun gelince ilk ne yaparsın?</h2></div>
   <div class="mini"><div class="qr"></div><div><b>Oyla</b>Telefonundan<div class="yanit" style="margin:4px 0 0"><span data-say="sonuc">0</span> yanıt</div></div></div>
   <div class="gv"><div class="oy" data-sonuc="sonuc"></div>
     <div class="zincir" data-a="1" style="margin-top:34px"><div>Yanlışları konu konu ayır</div><div>Yanlış defterine yaz</div><div>O konudan 20 soru</div><div>Sonraki sonuçta o konuya bak</div></div></div>
@@ -600,7 +658,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 25 SINAV -->
 <section class="s" id="sinav" data-id="sinav">
-  <div class="sb"><div class="et">Aşama 4 · Gayret · Sınav anı</div><h2>İki tur tekniği</h2></div>
+  <div class="sb"><div class="et">Adım 2 · Strateji belirleme · Sınav anı</div><h2>İki tur tekniği</h2></div>
   <div class="gv" style="top:190px">
     <div class="ygn3" style="grid-template-columns:1fr 1fr 1.3fr"><div class="kart"><b>Sözel oturum</b><span>50 soru · 75 dakika</span></div><div class="kart"><b>Sayısal oturum</b><span>40 soru · 80 dakika</span></div><div class="kart" id="turYazi"><b>1. tur</b><span>Bildiğini çöz, takıldığını işaretle ve geç.</span></div></div>
     <div class="izgara" id="izgara"></div>
@@ -608,28 +666,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
   </div>
 </section>
 
-<!-- 26 A5 -->
-<section class="s asamaK" id="a5" data-id="a5" data-asama="5" data-ank="Anketten: %23 motivasyon · %21 aile beklentisi" data-alt="Sevgiyle başlayan emek, azimle süren yol"></section>
-
-<!-- 27 POLYGLOT -->
-<section class="s" id="polyglot" data-id="polyglot">
-  <div class="sb"><div class="et">Aşama 5 · Sevgi ve azim</div><h2>Sınırlar sanıldığından geniş</h2></div>
-  <div class="gv" style="top:200px">
-    <div class="poly">
-      <div class="kart"><div class="sy" data-hedef="32">0</div><b>Ioannis Ikonomou</b><span>yaşayan dil konuşuyor · AB Komisyonu çevirmeni</span></div>
-      <div class="kart"><div class="sy" data-hedef="19">0</div><b>Johan Vandewalle</b><span>dilde yeterlilik, 26 yaşında (1987) · Türk dilleri uzmanı</span></div>
-      <div class="kart"><div class="sy" style="font-size:90px">📜</div><b>Fatih Sultan Mehmet</b><span>Birden çok dil bildiği aktarılır; ilme ve dile meraklı bir sultan.</span></div>
-    </div>
-    <div class="ygn3" style="grid-template-columns:1fr 1fr;margin-top:26px">
-      <div class="kart" data-a="1"><b>Yalnız değiller</b><span>Polyglot buluşmalarında (ör. Bratislava) yüzlerce dil meraklısı bir araya geliyor.</span></div>
-      <div class="panel" data-a="2" style="font-size:26px"><small>Ortak noktaları</small>Sevdiler ve her gün biraz çalıştılar.</div>
-    </div>
-  </div>
-</section>
-
 <!-- 28 AİLE -->
 <section class="s" id="aile" data-id="aile">
-  <div class="sb"><div class="et">Aşama 5 · Sevgi ve azim</div><h2>Ailenle konuş</h2><div class="alt">Ankette %21: “Ailemin ya da çevremin beklentileri zorluyor.”</div></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Ailenle konuş</h2><div class="alt">Ailenin beklentisi bazen yük gibi gelir; konuşmak yükü hafifletir.</div></div>
   <div class="gv" style="top:260px"><div class="ygn3 lise" style="grid-template-columns:repeat(3,1fr)">
     <div class="kart"><b>Hedefini sen anlat</b><span>Hangi lise, neden? Ailen senin kıyını senden duysun.</span></div>
     <div class="kart"><b>Kıyas değil, destek iste</b><span>“Şu da şunu yaptı” yerine “Bana böyle yardım edebilirsiniz.”</span></div>
@@ -639,7 +678,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 29 DÖNGÜ -->
 <section class="s" id="dongu" data-id="dongu">
-  <div class="sb"><div class="et">Aşama 5 · Sevgi ve azim</div><h2>Döngü</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Ders çalışmak bir eğlence hâline gelebilir mi?</h2></div>
   <div class="gv">
     <svg viewBox="0 0 800 660">
       <g class="dmer">
@@ -659,7 +698,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 
 <!-- 30 TEK ADIM -->
 <section class="s" id="tekadim" data-id="tekadim">
-  <div class="sb"><div class="et">Aşama 5 · Sevgi ve azim</div><h2>Bu hafta başlayacağım tek şey…</h2></div>
+  <div class="sb"><div class="et">Adım 3 · Keyif ve verimli döngü</div><h2>Bu hafta başlayacağım tek şey…</h2></div>
   <div class="mini"><div class="qr"></div><div><b>Yaz</b>Kısa ve somut<div class="yanit" style="margin:4px 0 0"><span data-say="adim">0</span> yanıt</div></div></div>
   <div class="gv"><div class="pano" data-sonuc="adim"></div></div>
 </section>
@@ -669,6 +708,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
   <div class="sb"><div class="et">Kapanış</div><h2>Şimdi: LGS deyince ilk kelime?</h2></div>
   <div class="mini"><div class="qr"></div><div><b>Telefonundan yaz</b>Tek kelime<div class="yanit" style="margin:4px 0 0"><span data-say="bulut2">0</span> yanıt</div></div></div>
   <div class="gv"><div class="iki" id="ikiBulut"><div><h5 data-a="1">Başta</h5><div class="bulut" data-sonuc="bulut1" data-kucuk="1"></div></div><div><h5 data-a="1">Şimdi</h5><div class="bulut" data-sonuc="bulut2"></div></div></div></div>
+</section>
+
+<!-- 31b YARIŞMA -->
+<section class="s" id="yarisma" data-id="yarisma">
+  <div class="sb"><div class="et" id="yzEt">Kapanış · Bilgi yarışması</div><h2 id="yzBas">Hızlı ve doğru olan kazanır!</h2></div>
+  <div class="mini" id="yzMini"><div class="qr"></div><div><b>Katıl</b>Takma adını yaz<div class="yanit" style="margin:4px 0 0"><span id="yzKatilan">0</span> yarışmacı</div></div></div>
+  <div class="gv" id="yzGv" style="top:200px"></div>
 </section>
 
 <!-- 32 TEŞEKKÜR -->
@@ -695,6 +741,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 <script src="ayarlar.js"></script>
 <script src="slaytlar.js"></script>
 <script src="ortak.js"></script>
+<script src="muzik.js"></script>
 <script src="sunum.js"></script>
 </body>
 </html>

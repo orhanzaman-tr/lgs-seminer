@@ -51,7 +51,7 @@ summary{cursor:pointer;font-weight:700}
   <div class="simdi"><div class="et" id="et"></div><h2 id="bas"></h2><div class="tik" id="tik"></div><div class="not" id="not"></div><div class="sira" id="sira"></div></div>
   <div class="yan" id="yan" hidden><h3 id="yanB"></h3><div class="liste" id="liste"></div></div>
   <details><summary>Slayta git</summary><div class="git" id="git"></div></details>
-  <details><summary>Araçlar</summary><div class="arac"><button class="k" id="qrBtn">Büyük karekod aç/kapa</button><button class="k" id="ornek" hidden>Örnek yanıt ekle (deneme)</button><button class="k" id="sifir" style="background:#5B1F25">Tüm yanıtları sıfırla</button></div></details>
+  <details><summary>Araçlar</summary><div class="arac"><button class="k" id="qrBtn">Büyük karekod aç/kapa</button><button class="k" id="muzBtn">🔊 Yarışma müziği: açık</button><button class="k" id="ornek" hidden>Örnek yanıt ekle (deneme)</button><button class="k" id="sifir" style="background:#5B1F25">Tüm yanıtları sıfırla</button></div></details>
 </main>
 <div class="altd" id="altd" hidden><button id="geri" aria-label="Geri">◀</button><button class="il" id="ileri" aria-label="İleri">İleri ▶</button></div>
 <script src="firebase-app-compat.js"></script>
@@ -69,12 +69,14 @@ const yaz=(i,s)=>{i=Math.max(0,Math.min(S.length-1,i));s=Math.max(0,Math.min(S[i
 $("ileri").onclick=()=>{const m=S[cur.i];cur.s<m.adim?yaz(cur.i,cur.s+1):yaz(cur.i+1,0)};
 $("geri").onclick=()=>{cur.s>0?yaz(cur.i,cur.s-1):cur.i>0&&yaz(cur.i-1,S[cur.i-1].adim)};
 $("qrBtn").onclick=()=>{qr=!qr;Canli.durumYaz({qr})};
+let muz=true;const muzYaz=()=>$("muzBtn").textContent=muz?"🔊 Yarışma müziği: açık":"🔇 Yarışma müziği: kapalı";
+$("muzBtn").onclick=()=>{muz=!muz;muzYaz();Canli.durumYaz({muz})};
 $("sifir").onclick=()=>{if(confirm("Tüm yanıtlar, pano ve katılım silinsin mi? Bu geri alınamaz."))Canli.sifirla()};
 $("git").innerHTML=S.map((m,i)=>`<button data-i="${i}">${i+1}. ${m.a?m.a+" · ":""}${esc(m.b)}${m.etk?" ●":""}</button>`).join("");
 $("git").onclick=e=>{const b=e.target.closest("button");if(b)yaz(+b.dataset.i,0)};
 function ciz(){
   const m=S[cur.i],n=S[cur.i+1];
-  $("et").textContent=(cur.i+1)+" / "+S.length+" · "+(m.a?"Aşama "+m.a+" · "+window.ASAMALAR[m.a]:"Giriş");
+  $("et").textContent=(cur.i+1)+" / "+S.length+" · "+(m.a?"Adım "+m.a+" · "+window.ASAMALAR[m.a]:"Giriş");
   $("bas").textContent=m.b;
   $("tik").innerHTML=m.adim?Array.from({length:m.adim+1},(_,k)=>`<i class="${k<=cur.s?"on":""}"></i>`).join(""):"";
   $("not").textContent=m.not||"";
@@ -95,6 +97,10 @@ function yanCiz(){
     const l=Object.entries(say).sort((a,b)=>b[1]-a[1]);
     $("yanB").textContent=`Kelimeler · ${Object.keys(c).length} yanıt (gizlemek için dokun)`;
     $("liste").innerHTML=l.map(([w,n])=>`<div class="oge"><span style="${g[w]?"text-decoration:line-through;opacity:.5":""}">${esc(w)} · ${n}</span><button class="${g[w]?"kaldir":"gizle"}" data-w="${esc(w)}" data-v="${g[w]?0:1}">${g[w]?"Göster":"Gizle"}</button></div>`).join("")||'<div style="color:#9FB0C8">Henüz kelime yok.</div>';
+  }else if(d.tur==="yarisma"){
+    const s=cur.s,q=Math.ceil(s/2);
+    $("yanB").textContent=s===0?`${Object.keys(tum.yarisma_ad||{}).length} yarışmacı katıldı`:s<17?`Soru ${q}: ${Object.keys(tum["yarisma_q"+q]||{}).length} cevap · ${Object.keys(tum.yarisma_ad||{}).length} yarışmacı`:"Kürsü ekranda";
+    $("liste").innerHTML=s>0&&s<17?`<div style="color:#9FB0C8">${s%2?"Soru açık (20 sn). İleri: cevap ve sıralama.":"Cevap gösteriliyor. İleri: sonraki soru."}</div>`:"";
   }else{
     $("yanB").textContent=`${Object.keys(tum[etk]||{}).length} yanıt geldi`;$("liste").innerHTML="";
   }
@@ -104,12 +110,16 @@ let basladi=false;
 function basla(){
   if(basladi)return;basladi=true;
   $("giris").hidden=true;$("ana").hidden=false;$("altd").hidden=false;
-  Canli.durumDinle(d=>{cur={i:+d.i||0,s:+d.s||0};qr=!!d.qr;ciz()});
+  let otoZ=null,otoK="";
+  Canli.durumDinle(d=>{cur={i:+d.i||0,s:+d.s||0};qr=!!d.qr;if("muz" in d){muz=!!d.muz;muzYaz()}ciz();
+    const kk=cur.i+":"+cur.s;if(kk===otoK)return;otoK=kk;
+    clearTimeout(otoZ);const m=S[cur.i];
+    if(m&&m.oto&&cur.s<m.oto.length){const hi=cur.i,hs=cur.s;otoZ=setTimeout(()=>{if(cur.i===hi&&cur.s===hs)yaz(hi,hs+1)},m.oto[hs]*1000)}});
   Canli.tumCevaplarDinle(v=>{tum=v;yanCiz()});
   Canli.panoDinle("adim",v=>{pano.adim=v;yanCiz()});Canli.onayDinle("adim",v=>{onay.adim=v;yanCiz()});
   ["bulut1","bulut2"].forEach(e=>Canli.gizliDinle(e,v=>{gizli[e]=v;yanCiz()}));
   try{navigator.wakeLock&&navigator.wakeLock.request("screen")}catch(e){}
-  if(Canli.deneme){$("ornek").hidden=false;$("ornek").onclick=()=>{const m=S[cur.i];if(!m.etk)return;const d=E[m.etk];for(let k=0;k<6;k++){const id="sim"+Math.random().toString(36).slice(2,8);if(d.tur==="pano"){Canli.simPano(m.etk,id,"Örnek: her gün 20 soru")}else if(d.tur==="bulut")Canli.simCevap(m.etk,id,["hedef","stres","umut","azim"][k%4]);else if(d.tur==="olcek")Canli.simCevap(m.etk,id,5+k%5);else if(d.tur==="yoklama")Canli.simCevap(m.etk,id,"101");else Canli.simCevap(m.etk,id,k%d.secenekler.length)}}}
+  if(Canli.deneme){$("ornek").hidden=false;$("ornek").onclick=()=>{const m=S[cur.i];if(!m.etk)return;const d=E[m.etk];for(let k=0;k<6;k++){const id="sim"+Math.random().toString(36).slice(2,8);if(d.tur==="pano"){Canli.simPano(m.etk,id,"Örnek: her gün 20 soru")}else if(d.tur==="bulut")Canli.simCevap(m.etk,id,["hedef","stres","umut","azim"][k%4]);else if(d.tur==="olcek")Canli.simCevap(m.etk,id,5+k%5);else if(d.tur==="yoklama")Canli.simCevap(m.etk,id,d.dogru.join(""));else if(d.tur==="yarisma")return;else Canli.simCevap(m.etk,id,k%d.secenekler.length)}}}
 }
 if(Canli.deneme)basla();
 else{
