@@ -64,8 +64,9 @@ $("bagla").onclick=()=>{
 };
 $("yagdir").onclick=()=>{
   const m=S[durum.i];if(!m||!m.etk){log("Sunum şu an etkileşimli bir slaytta değil ("+(m?m.b:"?")+").");return}
-  const d=E[m.etk];let etk=m.etk,deger;
+  const d=E[m.etk];
   istemciler.forEach((c,k)=>{
+    let etk=m.etk,deger;
     if(d.tur==="oylama")deger=k%d.secenekler.length;
     else if(d.tur==="olcek")deger=d.min+(k%(d.max-d.min+1));
     else if(d.tur==="bulut")deger=KEL[k%KEL.length];
