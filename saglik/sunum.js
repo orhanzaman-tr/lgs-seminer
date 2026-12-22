@@ -44,7 +44,7 @@
     gv.innerHTML = `<div class="gir"><div><h1>Sağlık Bilgisi <em>Yarışması</em></h1><p class="p">${N} soru, soru başına ${Y.sure} saniye. Karekodu okut, takma adını yaz. Doğru şekle ne kadar hızlı dokunursan o kadar çok puan!</p>
       <div class="sinif"><span>Sınıf:</span>${window.SINIFLAR.map(([o, ad]) => `<a href="${esc(adres("sunum.html", o))}" class="${o === Canli.oturum ? "su" : ""}">${esc(ad)}</a>`).join("")}</div>
       <div class="adB"><span id="kac">0</span> yarışmacı hazır</div><div class="adlar" id="adlar"></div><div class="uyr" id="uyr" hidden>Öğretmen girişi yapılmadı, telefonlar ekranla ilerlemez. Giriş için G tuşuna bas.</div></div>
-      <div><div class="qr"><div class="k" id="qrK"></div><b>Karekodu okut</b><span>${esc(kisa)}</span></div><div style="text-align:center;margin-top:18px"><button class="dug" id="basla">Başlat ▶</button></div></div></div>`;
+      <div><div class="qr"><div class="k" id="qrK"></div><b>${Canli.deneme ? "Önizleme" : "Karekodu okut"}</b><span>${Canli.deneme ? "Bu karekod önizlemede telefon bağlamaz." : esc(kisa)}</span></div><div style="text-align:center;margin-top:18px"><button class="dug" id="basla">Başlat ▶</button></div></div></div>`;
     qrYap($("qrK"), 704); $("basla").onclick = ileri;
   }
   const secHtml = (q, say) => { const S = Y.sorular[q], top = say ? Math.max(1, say.reduce((a, b) => a + b, 0)) : 1; return `<div class="sec">${S.o.map((o, j) => `<div class="k${j} ${say && j === S.d ? "d" : ""}"><b>${HARF[j]}</b>${esc(o)}${say ? `<em>${say[j]}</em><i style="width:${say[j] / top * 100}%"></i>` : ""}</div>`).join("")}</div>`; };
@@ -61,11 +61,11 @@
   }
   function cevapCiz(q) {
     const S = Y.sorular[q], say = [0, 0, 0, 0]; Object.values(R.cevaplar(tum, D, q)).forEach(v => { const r = R.coz(v); if (r) say[r.i]++; });
-    const L = R.sirala(tum, D, q + 1).slice(0, 5);
-    gv.innerHTML = `<div class="soruK"><span>${S.e}</span>${esc(S.s)}</div><div class="cev"><div>${secHtml(q, say)}<div class="ned"><small>Neden?</small>${esc(S.n)}</div></div><div><div class="ilk">İlk 5</div><div class="lid">${L.map((x, j) => `<div style="animation-delay:${j * .1}s"><b>${j + 1}</b><span>${esc(x.ad)}</span><span>${x.v}</span></div>`).join("") || "<p style='font-size:22px;color:var(--mut)'>Henüz yarışmacı yok.</p>"}</div></div></div>`;
+    const L = R.sirala(tum, D, q + 1).filter(x => x.v).slice(0, 5); // puansızlar listelenmez, kimse sonuncu görünmez
+    gv.innerHTML = `<div class="soruK"><span>${S.e}</span>${esc(S.s)}</div><div class="cev"><div>${secHtml(q, say)}<div class="ned"><small>Neden?</small>${esc(S.n)}</div></div><div><div class="ilk">İlk 5</div><div class="lid">${L.map((x, j) => `<div style="animation-delay:${j * .1}s"><b>${j + 1}</b><span>${esc(x.ad)}</span><span>${x.v}</span></div>`).join("") || "<p style='font-size:22px;color:var(--mut)'>Henüz puan alan yok.</p>"}</div></div></div>`;
   }
   function kursuCiz() {
-    const L = R.sirala(tum, D, N), h = [330, 410, 260], renk = ["#7F93B2", "#D08A1E", "#B87445"], kalan = L.slice(3, 10);
+    const L = R.sirala(tum, D, N).filter(x => x.v), h = [330, 410, 260], renk = ["#7F93B2", "#D08A1E", "#B87445"], kalan = L.slice(3, 10);
     gv.innerHTML = `<div class="kurs ${kalan.length ? "" : "tek"}"><div><h2 class="h1b" style="text-align:center">🏆 Kürsü</h2>${L.length ? `<div class="kur">${[1, 0, 2].map((r, j) => { const x = L[r]; return x ? `<div>${esc(x.ad)}<small>${x.v} puan · ${x.dg} doğru</small><i style="height:${h[j]}px;background:${renk[j]};animation-delay:${[.6, 1.4, 0][j]}s">${r + 1}</i></div>` : ""; }).join("")}</div>` : "<p style='font-size:28px;color:var(--mut);text-align:center'>Yarışma bitti. Katıldığınız için teşekkürler!</p>"}</div>
       ${kalan.length ? `<div><div class="ilk" style="margin-top:16px">Sıradakiler</div><div class="lid">${kalan.map((x, j) => `<div style="background:var(--bg);padding:11px 16px;font-size:21px"><b>${j + 4}</b><span>${esc(x.ad)}</span><span>${x.v}</span></div>`).join("")}</div></div>` : ""}</div><button class="dug iki" id="yeni" style="position:absolute;right:0;top:-56px">Yeni oyun</button>`;
     $("yeni").onclick = yeniOyun;
