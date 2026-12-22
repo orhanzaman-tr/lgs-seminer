@@ -76,6 +76,6 @@ Bir dosyayı değiştirirsen (ör. `ayarlar.js`) depoda aynı yoldan yeniden yü
 - **Tek adım panosu:** yazılar ekrana ancak kumandadan **Onayla** dediğinde düşer.
 - Seminer sonrası kumanda → Araçlar → **Tüm yanıtları sıfırla** (isteğe bağlı).
 
-## Etkileşimler (8)
+## Etkileşimler (7)
 
-1. Kelime bulutu: LGS deyince… (başta) · 2. Kaygı ne zaman? (oylama) · 3. Kedi mi aslan mı? (3 cümle yoklaması) · 4. Hedef netliği 1–10 (sis açılır) · 5. Boulder dersi (oylama) · 6. Sonuç gelince (oylama) · 7. Tek adım (pano, onaylı) · 8. Kelime bulutu (sonda, başlangıçla yan yana)
+1. Kelime bulutu: LGS deyince… (başta) · 2. Kaygı ne zaman? (oylama) · 3. Kedi mi aslan mı? (3 cümle yoklaması) · 4. Boulder dersi (oylama) · 5. Sonuç gelince (oylama) · 6. Tek adım (pano, onaylı) · 7. Kelime bulutu (sonda, başlangıçla yan yana)

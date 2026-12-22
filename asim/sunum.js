@@ -118,18 +118,6 @@
     kedi(b, s) { b.classList.toggle("don", s >= 1); const y = b.querySelector(".yok"); if (y) y.classList.toggle("goster", s >= 1); },
     heyecan(b, s) { $("sakin").classList.toggle("on", s >= 1); },
     nefes(b, s, girdi) { if (s >= 1 && !nefesCalisiyor) nefesBaslat(); if (s === 0) nefesDur(); },
-    chadwick(b, s, girdi, once) {
-      const y = $("yuzucu");
-      const konum = (x, sure) => { y.style.transition = sure ? `transform ${sure}s linear` : "none"; y.style.transform = `translate(${x}px,290px)`; };
-      b.classList.toggle("sisli", s >= 1); b.classList.toggle("zihin", s >= 4);
-      $("saat").style.opacity = (s >= 1 && s < 4) ? 1 : 0;
-      $("alinti").classList.toggle("on", s === 3);
-      $("kalan").classList.toggle("on", s === 2 || s === 3);
-      if (s === 0) konum(270, 0);
-      else if (s === 1) { if (once === 0) { konum(270, 0); y.getBoundingClientRect(); konum(1135, 6); } else konum(1135, 0); }
-      else if (s < 4) konum(1135, 0);
-      else { konum(270, 0); y.getBoundingClientRect(); zaman(() => konum(1262, 6), 80); }
-    },
     honnold(b, s) { b.classList.toggle("tirman", s >= 1); },
     rota(b, s, girdi, once) {
       b.querySelectorAll(".rnok").forEach(g => g.classList.toggle("on", +g.dataset.k <= s));
@@ -256,8 +244,6 @@
     const d = E[etk], r = Hesap.olcek(c, d.min, d.max), mx = Math.max(1, ...Object.values(r.dag));
     if (!el.children.length) el.innerHTML = Object.keys(r.dag).map(k => `<div><em>0</em><i></i>${k}</div>`).join("");
     [...el.children].forEach((x, j) => { const v = r.dag[d.min + j]; x.querySelector("i").style.height = (v / mx * 100) + "%"; x.querySelector("em").textContent = v; });
-    $("sisOrt").textContent = r.n ? r.ort.toLocaleString("tr", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : "–";
-    $("sisKatman").style.opacity = r.n ? (0.97 - (r.ort - 1) / 9 * 0.9).toFixed(2) : 0.97;
   }
   function yoklamaCiz(el, etk, c) {
     const d = E[etk], r = Hesap.yoklama(c, d.sorular.length);

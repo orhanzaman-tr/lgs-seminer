@@ -6,7 +6,6 @@ window.ASAMALAR = ["Giriş", "Hedef belirleme", "Strateji belirleme", "Keyif ve 
 
 window.ETK = {
   bulut1: { tur: "bulut", soru: "LGS deyince aklına gelen ilk kelime ne?", ipucu: "Tek kelime yaz" },
-  sis: { tur: "olcek", soru: "Hedefin ne kadar net?", min: 1, max: 10, sol: "Sis", sag: "Berrak gökyüzü" },
   boulder: { tur: "oylama", soru: "Senin “Boulder Problemi” hangi ders?", secenekler: ["Türkçe", "Matematik", "Fen Bilimleri", "T.C. İnkılap Tarihi", "Din Kültürü", "İngilizce"] },
   sonuc: { tur: "oylama", soru: "Kazanım Değerlendirme sonucun gelince ilk ne yaparsın?", secenekler: ["Sadece toplam nete bakarım", "Yanlışlarımı konu konu ayırırım", "Moralim bozulur, bir süre bırakırım", "Arkadaşlarımla kıyaslarım"] },
   kedi: {
@@ -39,8 +38,7 @@ window.SLAYTLAR = [
   { id: "zorluk", a: 0, adim: 3, b: "Bugün üç adım", not: "Öğrenciler en çok neyde zorlanır? Tık 1–3: her sütun bir adım: Hedef · Strateji · Keyif ve döngü.", kat: "Öğrenciler en çok hedefin belirsizliğinde, zamanı ve odağı yönetmede, kaygı ve motivasyonda zorlanır. Bugün bunları üç adımda konuşacağız." },
 
   { id: "a1", a: 1, adim: 0, kapak: true, b: "Hedef belirleme", not: "Adım 1 · Hedef belirleme", kat: "Adım 1: Hedef belirleme" },
-  { id: "chadwick", a: 1, adim: 4, b: "Florence Chadwick", not: "Manş'ı iki yönde yüzen ilk kadın. 4 Temmuz 1952, Catalina → Kaliforniya (≈34 km). Tık 1: yüzüyor (~15 saat) · 2: sis, kıyıya ~1,5 km kala bırakıyor · 3: 'Kıyıyı görebilseydim…' · 4: iki ay sonra, aynı sis, kıyıyı zihninde tutarak başarıyor + rekor.", kat: "Florence Chadwick sis yüzünden kıyıya çok az kala bıraktı: 'Kıyıyı görebilseydim, başarırdım.' İki ay sonra aynı siste, kıyıyı zihninde tutarak başardı." },
-  { id: "sis", a: 1, adim: 0, b: "Sis mi, berrak gökyüzü mü?", etk: "sis", not: "Ortalama yükseldikçe ekrandaki sis açılır.", kat: "Hedefin ne kadar net? 1 = sis, 10 = berrak gökyüzü." },
+  { id: "chadwick", a: 1, adim: 0, b: "Florence Chadwick", not: "Manş'ı iki yönde yüzen ilk kadın. 4 Temmuz 1952, Catalina → Kaliforniya (≈34 km). ~15 saat yüzdü, sis bastı, kıyıya ~1,5 km kala bıraktı: 'Kıyıyı görebilseydim…' İki ay sonra aynı siste, kıyıyı zihninde tutarak başardı + rekor.", kat: "Florence Chadwick sis yüzünden kıyıya çok az kala bıraktı: 'Kıyıyı görebilseydim, başarırdım.' İki ay sonra aynı siste, kıyıyı zihninde tutarak başardı." },
   { id: "ygn", a: 1, adim: 2, b: "Yüksek · Gerçekçi · Net", not: "Tık 1: örnek net hedefleri yükselir · Tık 2: 'Kıyın bu: lise türü + ders ders net.'", kat: "Hedefin yüksek, gerçekçi ve net olsun: hangi lise türü, her derste kaç net?" },
   { id: "lise", a: 1, adim: 0, b: "Lise türleri", not: "Kısa geç; ayrıntı rehberlik servisinde.", kat: "Fen Lisesi, Sosyal Bilimler Lisesi, Anadolu Lisesi, Anadolu İmam Hatip Lisesi, Mesleki ve Teknik Anadolu Lisesi. Sınavla alan okullar LGS puanıyla, diğerleri adrese dayalı yerleştirmeyle öğrenci alır. Tercih için rehberlik servisine danış." },
 

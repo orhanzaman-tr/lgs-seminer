@@ -74,7 +74,8 @@
   // ---------- Üst düzey işlemler ----------
   const Canli = {
     deneme: DENEME, oturum: OTURUM, kid,
-    durumDinle: cb => arka.on(KOK + "/durum", v => cb(v || { i: 0, s: 0 })),
+    // Slayt listesi kısalırsa eski oturumda kayıtlı sıra listeyi aşabilir; son slayta sabitle.
+    durumDinle: cb => arka.on(KOK + "/durum", v => { const d = v || { i: 0, s: 0 }, son = window.SLAYTLAR.length - 1; cb(+d.i > son ? { ...d, i: son, s: 0 } : d); }),
     durumYaz: d => arka.update(KOK + "/durum", d),
     cevapYaz: (etk, v) => arka.set(KOK + "/cevaplar/" + etk + "/" + kid, v),
     cevaplarDinle: (etk, cb) => arka.on(KOK + "/cevaplar/" + etk, v => cb(v || {})),

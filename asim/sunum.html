@@ -176,28 +176,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E3E9EF;font-family:In
 .daire{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5ED3D1,var(--tq) 60%,var(--tq2));display:grid;place-items:center;color:#fff;font:800 40px Montserrat;box-shadow:0 0 0 18px rgba(19,160,159,.12),0 0 0 40px rgba(19,160,159,.06);transition:transform 4s ease-in-out;text-align:center}
 .daire small{display:block;font:600 24px Inter;opacity:.9}
 .nefesalt{font-size:22px;color:var(--mut);text-align:center}
-/* chadwick */
-#chad .harita{position:absolute;inset:0}
-#chad svg{width:100%;height:100%}
-#chad .yuzucu{transition:transform 6s linear}
-#chad .sisk{opacity:0;transition:opacity 4s}
-#chad.sisli .sisk{opacity:1}
-#chad .kiyiz{opacity:0;transition:opacity 1.5s}
-#chad.zihin .kiyiz{opacity:1}
-.alinti{position:absolute;left:0;right:0;margin:auto;bottom:10px;width:1050px;background:#fff;border-left:8px solid var(--amb);border-radius:14px;padding:22px 30px;font:600 34px/1.35 Montserrat;color:var(--nv);box-shadow:0 14px 40px rgba(14,37,81,.15)}
-.alinti small{display:block;font:500 18px Inter;color:var(--mut);margin-top:8px}
-.rozetB{position:absolute;right:20px;top:10px;background:var(--ok);color:#fff;font:800 26px Montserrat;padding:14px 22px;border-radius:14px}
-/* sis ölçeği */
-#sis .gok{position:absolute;inset:0;background:linear-gradient(#5FB6E8,#BFE6F7 70%,#EAF7FC);}
-#sis .gunes{position:absolute;right:220px;top:90px;width:140px;height:140px;border-radius:50%;background:#FFD54A;box-shadow:0 0 90px 40px rgba(255,213,74,.55)}
-#sis .kiyi{position:absolute;left:0;right:0;bottom:86px;height:170px;background:linear-gradient(#2F7D6D,#1F5E52);clip-path:polygon(0 60%,12% 40%,25% 55%,38% 30%,52% 50%,66% 25%,80% 45%,92% 32%,100% 50%,100% 100%,0 100%)}
-#sis .sisk{position:absolute;inset:0;background:linear-gradient(rgba(236,240,244,.97),rgba(226,232,238,.97));transition:opacity 2.5s ease}
-#sis .s-ic{position:relative;z-index:2}
-.olc{display:flex;align-items:flex-end;gap:12px;height:220px;margin-top:30px}
-.olc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:700 20px Montserrat;color:var(--nv)}
-.olc i{display:block;width:100%;background:var(--nv);border-radius:8px 8px 0 0;height:0;transition:height 1.8s cubic-bezier(.2,.7,.2,1);opacity:.85}
-.olc em{font-style:normal;font-size:15px;color:var(--mut);margin-bottom:4px}
-.ort{font:800 110px/1 Montserrat;color:var(--nv)}
+/* chadwick: iki kıyı, güzergâh, km ve gerçek fotoğraf */
+#chad .harita{position:absolute;inset:0;border-radius:20px;overflow:hidden}
+#chad svg{width:100%;height:100%;display:block}
+#chad .yolc{stroke-dasharray:820;stroke-dashoffset:820}
+#chad.akt .yolc{stroke-dashoffset:0;transition:stroke-dashoffset 2.8s ease .5s}
 /* ygn */
 .ygn3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .netler{display:grid;gap:12px;margin-top:26px}
@@ -328,9 +311,9 @@ body.karart::after{content:"";position:fixed;inset:0;background:#000;z-index:100
 .dn2 .as{background:var(--soft);border:2px solid var(--tq);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--nv)}
 .dn2 i{font-style:normal;font-weight:800;color:var(--tq);font-size:28px;text-align:center}
 .duvar .golge.asl{opacity:.24;transform:translateX(-45%) scale(1.15)}
-.cfoto{position:absolute;right:84px;top:26px;width:200px;margin:0;z-index:2}
+.cfoto{position:absolute;left:50%;top:282px;width:500px;margin:0;transform:translateX(-50%)}
 .cfoto img{width:100%;border-radius:12px;display:block;box-shadow:0 10px 26px rgba(14,37,81,.18);filter:grayscale(1)}
-.cfoto figcaption{font-size:14px;color:var(--mut);margin-top:6px;text-align:right}
+.cfoto figcaption{font-size:24px;font-weight:600;color:#fff;margin-top:12px;text-align:center}
 .hon-yan{width:560px!important;grid-template-columns:200px 1fr;display:grid!important;gap:18px;align-items:start}
 .afoto img{width:200px;height:540px;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 26px rgba(14,37,81,.18)}
 .hkart{display:grid;gap:18px}
@@ -501,41 +484,22 @@ body.karart::after{content:"";position:fixed;inset:0;background:#000;z-index:100
 
 <!-- 11 CHADWICK -->
 <section class="s" id="chad" data-id="chadwick">
-  <figure class="cfoto"><img src="chadwick.jpg" alt="Florence Chadwick"><figcaption>Florence Chadwick</figcaption></figure>
-  <div class="sb"><div class="et">Adım 1 · Hedef belirleme · 4 Temmuz 1952</div><h2>Okyanusu gerçekten yüzen bir kadın</h2><div class="alt">Florence Chadwick · Manş'ı iki yönde yüzen ilk kadın (1950–1951)</div></div>
-  <div class="gv" style="top:230px"><div class="harita">
-    <svg viewBox="0 0 1430 560">
+  <div class="gv" style="top:48px;bottom:118px"><div class="harita">
+    <svg viewBox="0 0 1432 734" role="img" aria-label="Catalina Adası ile Kaliforniya kıyısı arasındaki yaklaşık 34 kilometrelik güzergâh">
       <defs><linearGradient id="deniz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2B6CA3"/><stop offset="1" stop-color="#0E2551"/></linearGradient>
-      <linearGradient id="sisg" x1="0" x2="1"><stop offset="0" stop-color="#E9EEF2" stop-opacity="0"/><stop offset=".35" stop-color="#E9EEF2" stop-opacity=".85"/><stop offset="1" stop-color="#E9EEF2" stop-opacity=".97"/></linearGradient>
-      <pattern id="dlg" width="80" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 Q20 5 40 15 T80 15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern></defs>
-      <rect width="1430" height="560" rx="20" fill="url(#deniz)"/><rect width="1430" height="560" rx="20" fill="url(#dlg)"/>
-      <path d="M40 220 C 90 170 200 160 260 200 C 300 230 290 300 240 330 C 190 360 90 350 60 310 C 30 280 20 250 40 220Z" fill="#C9B98F"/>
-      <text x="155" y="390" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="24" fill="#fff">Catalina Adası</text>
-      <path d="M1260 0 C 1240 90 1290 160 1255 250 C 1230 320 1280 420 1250 560 H1430 V0Z" fill="#7FA36B"/>
-      
-      <text x="1345" y="300" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="24" fill="#fff" transform="rotate(-90 1345 300)">Kaliforniya kıyısı</text>
-      
-      <rect class="sisk" x="520" y="0" width="910" height="560" fill="url(#sisg)"/>
-      <path class="kiyiz" d="M1260 0 C 1240 90 1290 160 1255 250 C 1230 320 1280 420 1250 560" fill="none" stroke="#5EF0EC" stroke-width="10" stroke-dasharray="18 12"/><text class="kiyiz" x="1215" y="520" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="24" fill="#0E8584">zihnindeki kıyı</text><g><line x1="270" y1="60" x2="1240" y2="60" stroke="#0E2551" stroke-width="3" stroke-dasharray="8 8" opacity=".6"/><rect x="690" y="22" width="130" height="34" rx="8" fill="#0E2551"/><text x="755" y="47" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="22" fill="#fff">≈ 34 km</text></g><g id="yuzucu" class="yuzucu" transform="translate(270,290)"><circle r="16" fill="#E9A23B" stroke="#fff" stroke-width="4"/><path d="M-60 6 Q-40 -4 -20 6" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>
-      <g data-a="2" id="kalan"><line x1="1135" y1="350" x2="1245" y2="350" stroke="#E5534B" stroke-width="5"/><line x1="1135" y1="335" x2="1135" y2="365" stroke="#E5534B" stroke-width="5"/><line x1="1245" y1="335" x2="1245" y2="365" stroke="#E5534B" stroke-width="5"/><text x="1190" y="400" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" fill="#E5534B">~1,5 km</text></g>
-      <text id="saat" x="290" y="500" font-family="Montserrat" font-weight="700" font-size="28" fill="#fff" opacity="0" style="transition:opacity .8s;paint-order:stroke" stroke="#0E2551" stroke-width="6">≈ 15 saat yüzdü… sis geldi</text>
+      <pattern id="dlg" width="80" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 Q20 5 40 15 T80 15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern>
+      <mask id="yolm" maskUnits="userSpaceOnUse" x="0" y="0" width="1432" height="734"><line class="yolc" x1="306" y1="200" x2="1126" y2="200" stroke="#fff" stroke-width="30"/></mask></defs>
+      <rect width="1432" height="734" fill="url(#deniz)"/><rect width="1432" height="734" fill="url(#dlg)"/>
+      <path transform="translate(15,-60)" d="M40 220 C 90 170 200 160 260 200 C 300 230 290 300 240 330 C 190 360 90 350 60 310 C 30 280 20 250 40 220Z" fill="#C9B98F"/>
+      <text x="170" y="350" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="34" fill="#fff">Catalina Adası</text>
+      <path d="M1160 0 C 1130 110 1190 200 1150 330 C 1120 450 1185 560 1150 734 H1432 V0Z" fill="#5E8350"/>
+      <text text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="34" fill="#fff"><tspan x="1300" y="192">Kaliforniya</tspan><tspan x="1300" y="234">kıyısı</tspan></text>
+      <line x1="306" y1="200" x2="1126" y2="200" stroke="#fff" stroke-width="6" stroke-dasharray="18 14" mask="url(#yolm)"/>
+      <circle cx="306" cy="200" r="13" fill="#E9A23B" stroke="#fff" stroke-width="4"/><circle cx="1138" cy="200" r="13" fill="#E9A23B" stroke="#fff" stroke-width="4"/>
+      <rect x="611" y="164" width="210" height="72" rx="16" fill="#fff"/><text x="716" y="214" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" fill="#0E2551">≈ 34 km</text>
     </svg>
-    <div class="alinti" data-a="3" id="alinti">“Tek görebildiğim sisti… Kıyıyı görebilseydim, sanırım başarırdım.”<small>Florence Chadwick, 1952</small></div>
-    <div class="rozetB" data-a="4">İki ay sonra · aynı sis · başardı ✓ rekor</div>
+    <figure class="cfoto"><img src="chadwick.jpg" alt="Florence Chadwick"><figcaption>Florence Chadwick</figcaption></figure>
   </div></div>
-</section>
-
-<!-- 12 SİS ÖLÇEĞİ -->
-<section class="s" id="sis" data-id="sis">
-  <div class="gok"><div class="gunes"></div></div><div class="kiyi"></div><div class="sisk" id="sisKatman"></div>
-  <div class="s-ic">
-    <div class="sb"><div class="et">Adım 1 · Hedef belirleme</div><h2>Hedefin ne kadar net?</h2><div class="alt">1 = sis · 10 = berrak gökyüzü</div></div>
-    <div style="display:grid;grid-template-columns:330px 1fr;gap:50px;margin-top:40px;align-items:end">
-      <div><div class="ort" id="sisOrt">–</div><div style="font-size:22px;color:var(--mut)">ortalama · <span data-say="sis">0</span> yanıt</div></div>
-      <div class="olc" data-sonuc="sis"></div>
-    </div>
-  </div>
-  <div class="mini" style="z-index:3"><div class="qr"></div><div><b>1–10 seç</b>Telefonundan</div></div>
 </section>
 
 <!-- 13 YGN -->
