@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E8584">
+<title>Sağlık Bilgisi Yarışması</title>
+<link rel="icon" href="../asim/asim.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0E2551;--tq:#13A09F;--tq2:#0E8584;--ink:#14213D;--mut:#5B6B82;--line:#DCE2EC;--soft:#EAF6F6;--bg:#F5F8FA;--amb:#E9A23B;--bad:#C2352D;--ok:#23804A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--tq2);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
+header img{height:42px;background:#fff;border-radius:10px;padding:4px}
+header b{font:800 17px/1.2 Montserrat;flex:1}header b small{display:block;font:500 13px Inter}
+header span{font:800 18px Montserrat;font-variant-numeric:tabular-nums}
+.iz{height:5px;background:var(--line)}.iz i{display:block;height:100%;width:0;background:var(--amb);transition:width .5s}
+main{padding:18px 16px 40px;max-width:560px;margin:0 auto}
+h1{font:800 26px/1.2 Montserrat;color:var(--nv);margin:6px 0 10px;text-wrap:balance}
+p{margin:.5em 0}
+.mut{color:var(--mut);font-size:15px}
+input{width:100%;font:600 19px Inter;border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#fff;color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
+.gon{width:100%;font:700 18px Inter;border:0;border-radius:14px;padding:15px;margin-top:12px;background:var(--tq2);color:#fff;cursor:pointer;min-height:54px}
+.link{background:none;border:0;color:var(--tq2);font:600 15px Inter;text-decoration:underline;padding:12px 0;cursor:pointer}
+.ust{display:flex;justify-content:space-between;align-items:center;font:700 15px Inter;color:var(--mut)}
+.sure{font:800 26px Montserrat;color:var(--nv);font-variant-numeric:tabular-nums}.sure.az{color:var(--bad)}
+.s{font:800 21px/1.25 Montserrat;color:var(--nv);margin:6px 0 14px}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec button{border:0;border-radius:18px;color:#fff;font:800 17px/1.2 Montserrat;padding:14px 10px;min-height:136px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow-wrap:anywhere;transition:transform .12s,opacity .3s}
+.sec button:active{transform:scale(.96)}.sec b{font-size:34px;line-height:1}
+.sec button:disabled{opacity:.3}.sec button.ben{opacity:1;box-shadow:0 0 0 5px var(--nv)}
+.k0{background:#D3183A}.k1{background:#1368CE}.k2{background:#A66E00}.k3{background:#237D0B}
+.bil{font-weight:600;margin-top:14px;text-align:center}
+.son{text-align:center;padding-top:14px}.son .em{font-size:72px;line-height:1.1;animation:hop .6s both}
+@keyframes hop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}}
+.son .bb{font:800 32px Montserrat;margin:6px 0}
+.dc{display:inline-block;color:#fff;font:800 18px Montserrat;border-radius:12px;padding:10px 18px;margin:8px 0}
+.ned{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:14px;text-align:left}
+.bek{display:flex;align-items:center;gap:12px;color:var(--mut);margin-top:16px}
+.bek i{width:12px;height:12px;border-radius:50%;background:var(--tq);animation:nb 1.8s infinite;flex:none}
+@keyframes nb{0%{box-shadow:0 0 0 0 rgba(19,160,159,.5)}70%{box-shadow:0 0 0 10px rgba(19,160,159,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="../asim/asim.png" alt=""><b>Sağlık Bilgisi Yarışması<small id="kim"></small></b><span id="puan"></span></header>
+<div class="iz"><i id="iz"></i></div>
+<main id="ana" aria-live="polite"></main>
+<script src="../asim/firebase-app-compat.js"></script>
+<script src="../asim/firebase-auth-compat.js"></script>
+<script src="../asim/firebase-database-compat.js"></script>
+<script src="../asim/ayarlar.js"></script>
+<script src="ayarlar.js"></script>
+<script src="../asim/ortak.js"></script>
+<script src="sorular.js"></script>
+<script src="yaris.js"></script>
+<script>
+(function(){
+const Y=window.YARISMA,R=window.Yaris,{esc,uygunMu}=window.Yardim,{N,HARF}=R,$=id=>document.getElementById(id),ana=$("ana");
+const ON="saglik_"+Canli.oturum+"_";
+const yer=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(ON+k)||"null");localStorage.setItem(ON+k,JSON.stringify(v))}catch(e){return null}};
+let D=null,ad=yer("ad"),adTur=0,saat=null,cizilen="",duzen=false;
+const cevabim=q=>yer("t"+D.tur+"_q"+(q+1));
+const toplam=k=>{let t=0;for(let q=0;q<k;q++)t+=R.puan(cevabim(q),q);return t};
+const dogruSay=()=>{let n=0;for(let q=0;q<N;q++)if(R.puan(cevabim(q),q))n++;return n};
+const hataYaz=()=>{const b=$("bil");if(b)b.textContent="Gönderilemedi. İnternetini kontrol et."};
+// Yeni oyun başlayınca takma ad kendiliğinden yeniden kaydolur.
+const kaydol=()=>{if(ad&&D&&adTur!==D.tur){adTur=D.tur;Promise.resolve(Canli.cevapYaz(R.anah(D.tur,"ad"),ad)).catch(hataYaz)}};
+function adFormu(){
+  ana.innerHTML=`<h1>${ad?"Takma adını değiştir":"Yarışmaya katıl"}</h1><p>Ekranda görünecek bir takma ad yaz. Gerçek adını yazma.</p><input id="ad" maxlength="16" autocomplete="off" placeholder="Örneğin Kartal" aria-label="Takma ad" value="${esc(ad||"")}"><button class="gon" id="ok">${ad?"Kaydet":"Katıl"}</button><p class="bil" id="bil" style="color:var(--bad)"></p>`;
+  const g=()=>{const v=$("ad").value.trim().replace(/\s+/g," ").slice(0,16);if(v.length<2){$("bil").textContent="En az 2 harf yaz.";return}if(!uygunMu(v)){$("ad").value="";$("bil").textContent="Bu adı kullanamıyoruz, başka bir ad dene.";return}ad=v;yer("ad",v);adTur=0;duzen=false;kaydol();ciz(true)};
+  $("ok").onclick=g;$("ad").onkeydown=e=>{if(e.key==="Enter")g()};
+}
+// Soru açılış anı: sayfa yenilense de süre baştan başlamaz.
+const acilis=()=>{const k="ac_"+D.tur+"_"+D.s+"_"+D.t;let t;const e=yer("ac");if(e&&e.k===k)t=e.t;else{t=Date.now();yer("ac",{k,t})}return t};
+function ciz(zorla){
+  if(!D)return;const an=D.tur+":"+D.s+":"+D.t;if(!zorla&&an===cizilen)return;cizilen=an;clearInterval(saat);
+  const a=R.adim(D.s);$("kim").textContent=ad||"";
+  $("iz").style.width=(a.ne==="giris"?0:a.ne==="kursu"?100:(a.q+(a.ne==="cevap"?1:0))/N*100)+"%";
+  $("puan").textContent=ad&&a.ne!=="giris"?toplam(a.ne==="kursu"?N:a.ne==="cevap"?a.q+1:a.q)+" puan":"";
+  if(!ad||duzen){if(!$("ad"))adFormu();return}
+  if(a.ne==="giris"){ana.innerHTML=`<h1>Hazırsın, ${esc(ad)}!</h1><p>${N} soru var, her biri ${Y.sure} saniye. Hızlı ve doğru olan daha çok puan alır.</p><div class="bek"><i></i>Öğretmenin başlatınca ilk soru burada açılacak.</div><button class="link" id="deg">Takma adımı değiştir</button><p class="bil" id="bil"></p>`;$("deg").onclick=()=>{duzen=true;adFormu()};return}
+  if(a.ne==="kursu"){ana.innerHTML=`<div class="son"><div class="em">🏁</div><div class="bb" style="color:var(--nv)">${toplam(N)} puan</div><p>${N} sorunun ${dogruSay()} tanesini doğru bildin.<br>Kürsü ekranda!</p></div>`;return}
+  const S=Y.sorular[a.q],ben=R.coz(cevabim(a.q));
+  if(a.ne==="cevap"){
+    const p=R.puan(cevabim(a.q),a.q);
+    ana.innerHTML=`<div class="son"><div class="em">${p?"🎉":ben?"🙈":"⏱"}</div><div class="bb" style="color:${p?"var(--ok)":"var(--bad)"}">${p?"Doğru! +"+p:ben?"Olmadı":"Cevap vermedin"}</div><div class="dc k${S.d}">${HARF[S.d]} ${esc(S.o[S.d])}</div><div class="ned">${esc(S.n)}</div></div>`;return}
+  const t0=acilis(),kalan=()=>Math.max(0,Math.ceil((Y.sure*1000-(Date.now()-t0))/1000));
+  ana.innerHTML=`<div class="ust"><span>Soru ${a.q+1} / ${N}</span><span class="sure" id="sure">${kalan()}</span></div><div class="s">${esc(S.s)}</div><div class="sec">${S.o.map((o,j)=>`<button class="k${j}" data-i="${j}"><b>${HARF[j]}</b>${esc(o)}</button>`).join("")}</div><p class="bil" id="bil" role="status"></p>`;
+  const bs=[...ana.querySelectorAll(".sec button")],kilit=(m,i)=>{bs.forEach((b,j)=>{b.disabled=true;b.classList.toggle("ben",j===i)});$("bil").textContent=m};
+  if(ben)kilit("Cevabın alındı. Ekrana bak!",ben.i);
+  else if(!kalan())kilit("Süre doldu.");
+  bs.forEach(b=>b.onclick=()=>{if(b.disabled)return;const ms=Date.now()-t0;if(ms>=Y.sure*1000)return kilit("Süre doldu.");const v=b.dataset.i+":"+ms;yer("t"+D.tur+"_q"+(a.q+1),v);kilit("Cevabın alındı. Ekrana bak!",+b.dataset.i);Promise.resolve(Canli.cevapYaz(R.anah(D.tur,"q"+(a.q+1)),v)).catch(hataYaz);if(navigator.vibrate)navigator.vibrate(20)});
+  saat=setInterval(()=>{const e=$("sure");if(!e)return clearInterval(saat);const k=kalan();e.textContent=k;e.classList.toggle("az",k<=5);if(!k){clearInterval(saat);if(!cevabim(a.q))kilit("Süre doldu.")}},200);
+}
+ana.innerHTML='<div class="bek"><i></i>Yarışmaya bağlanıyor…</div>';
+const oku=R.okuyucu();Canli.durumDinle(ham=>{D=oku(ham);kaydol();ciz()});
+})();
+</script>
+</body>
+</html>
